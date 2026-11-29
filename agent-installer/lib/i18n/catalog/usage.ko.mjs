@@ -58,6 +58,7 @@ export default {
   'item.skill.prompt-master.usage': ['LLM·Cursor·Midjourney 등 특정 AI 도구용 프롬프트를 작성·개선 (요청 시에만 동작)', '› prompt-master로 Midjourney용 제품 사진 프롬프트 써줘', '› prompt-master로 이 Claude 시스템 프롬프트를 개선해줘', '› prompt-master로 코딩 에이전트용 작업 지시 프롬프트 만들어줘'],
   'item.skill.pstack.usage': ['poteto 스타일 작업 스킬 58종: 간결한 응답, 적대적 리뷰, 영향 범위 분석, AI 티 제거', '› /poteto-help 이 작업에 어떤 스킬이 맞아?', '› interrogate로 이 변경을 적대적으로 검토해줘', '› blast-radius로 이 수정이 어디를 깨뜨릴지 찾아줘'],
   'item.skill.rea-video.usage': ['영상을 샷 단위로 역분석해 제작 방식·자막·음향·편집을 분해하고 재현 방법 제시', '› rea-video로 이 영상이 어떻게 만들어졌는지 분석해줘', '› rea-video로 clip.mp4의 샷별 제작 방식을 정리해줘', '› rea-video로 이 광고 영상 재현에 필요한 소재를 뽑아줘'],
+  'item.skill.blender-skills.usage': ['사실적인 Blender 영상을 단계별로 기획·제작·렌더', '› blender-film 스킬로 협곡을 나는 10초 드론 샷 스토리보드를 쓰고 승인을 기다려줘', '› blender-forest로 이 튜토리얼을 따라 PLAN.md부터 써줘', '› blender-car-film으로 20초 자동차 이야기의 6샷 스토리보드를 써줘'],
   'item.skill.earshot.usage': ['말로 요청한 효과음을 코드로 렌더하고, 들을 수 없는 소리를 듣고 판단', '› earshot으로 금융 앱용 부드러운 성공 알림음을 만들어줘', '› earshot으로 assets/sfx의 후보 중 문 닫히는 소리에 가장 맞는 걸 골라줘', '› real-sound로 이 Remotion 영상에 실제 녹음으로 사운드트랙을 입혀줘'],
   'item.skill.remotion.usage': ['React로 영상을 만드는 Remotion 모범 사례 (생성·자막·렌더·스튜디오 등 하위 가이드 포함)', '› remotion으로 제품 소개 30초 영상 프로젝트 만들어줘', '› remotion 모범 사례대로 이 영상에 자막을 넣어줘', '› remotion으로 이 컴포지션을 MP4로 렌더링해줘'],
   'item.skill.script-to-motion.usage': ['대본이나 주제를 Fish Audio 내레이션이 입혀진 HTML/GSAP 모션그래픽 영상으로 제작', '› script-to-motion으로 이 대본을 모션그래픽 영상으로 만들어줘', '› script-to-motion으로 AI 에이전트를 소개하는 영상 만들어줘', '› script-to-motion으로 이 기획서를 내레이션 영상으로 바꿔줘'],
