@@ -5,6 +5,18 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Blender Skills·주의 문구 강조 (2026-11-29, 2.26.0)
+
+- **`skill.blender-skills`.** `mromidev/claude-blender-skills`(MIT). Blender 영상을 기획·제작·렌더하는
+  스킬 3종(blender-film·blender-forest·blender-car-film). Blender·Python 패키지·ffmpeg·Shakify
+  애드온·장면 에셋은 설치하지 않습니다. 저장소 범위 전용.
+- **주의 문구 강조.** `item.<id>.caution` 문구가 있는 항목은 상세 패널에서 설명보다 먼저 빨간 굵은
+  글씨로 보여 줍니다(색이 꺼진 화면은 `!` 표시). 첫 적용은 Blender Skills로, 브리지가
+  `127.0.0.1:9876`으로 온 Python을 인증 없이 실행하고 `mcp.blender`와 포트가 같다는 내용입니다.
+- **검증.** `npm test` 773 통과, 두 런처 dry-run, Blender Skills의 스크래치 저장소 설치·재실행
+  멱등·`--list`·제거 확인.
+- **미검증.** Blender에서 스크립트 실행과 렌더, macOS·Linux 설치.
+
 ## earshot·MotionSites·SkillSpector·Rust Anything (2026-11-29, 2.25.0)
 
 - **`skill.earshot`.** `Leonxlnx/earshot`(MIT). 효과음을 코드로 렌더하고 소리를 듣는 스킬 2종.

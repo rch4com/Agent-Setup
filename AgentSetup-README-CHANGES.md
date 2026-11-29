@@ -5,6 +5,19 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Blender Skills and highlighted cautions (2026-11-29, 2.26.0)
+
+- **`skill.blender-skills`.** `mromidev/claude-blender-skills` (MIT), 3 skills (blender-film,
+  blender-forest, blender-car-film) that plan, build and render Blender films. Blender, Python
+  packages, ffmpeg, the Shakify add-on and scene assets are not installed. Repository scope only.
+- **Highlighted cautions.** An item with an `item.<id>.caution` string shows it above its
+  description in the detail panel, in bold red (marked with `!` when color is off). Blender Skills
+  is the first: its bridge runs any Python sent to `127.0.0.1:9876` without authentication and
+  shares the port with `mcp.blender`.
+- **Verified.** `npm test` 773 pass, both launcher dry runs, scratch repo install, idempotent
+  rerun, `--list` and removal for Blender Skills.
+- **Not verified.** Running the scripts or rendering in Blender; macOS and Linux installs.
+
 ## earshot, MotionSites, SkillSpector and Rust Anything (2026-11-29, 2.25.0)
 
 - **`skill.earshot`.** `Leonxlnx/earshot` (MIT), 2 skills that render sound effects in code and
