@@ -5,6 +5,19 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Four motion graphics skills (2026-11-29, 2.27.0)
+
+- **`skill.animate`.** `cth9191/animate` (MIT), procedural canvas short videos in 7 styles.
+  Playwright, ffmpeg, faster-whisper (fixed to English) and NumPy are not installed.
+- **`skill.claude-animation`.** `buildwithhanif/claude-animation-skill` (MIT), hand-drawn 2D
+  animation. ffmpeg and `@napi-rs/canvas` (`npm install` in the skill folder) are not installed.
+- **`skill.data-story-charts` and `skill.system-diagram-animation`.** Two of the five skills in
+  `PHANTOMTONYT/motion-design-skills` (MIT). Node 22+ and ffmpeg are not installed; hyperframes,
+  GSAP and Google Fonts are fetched on use.
+- **Verified.** `npm test` 773 pass, both launcher dry runs and idempotent second runs, scratch
+  repo install, idempotent rerun and removal of all four, and a build of the `animate` cut-paper demo.
+- **Not verified.** MP4 rendering, real global installs; macOS and Linux installs.
+
 ## Blender Skills and highlighted cautions (2026-11-29, 2.26.0)
 
 - **`skill.blender-skills`.** `mromidev/claude-blender-skills` (MIT), 3 skills (blender-film,

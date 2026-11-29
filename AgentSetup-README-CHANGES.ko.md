@@ -5,6 +5,19 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## 모션 그래픽 스킬 4종 (2026-11-29, 2.27.0)
+
+- **`skill.animate`.** `cth9191/animate`(MIT). canvas 기반 절차적 단편 영상, 스타일 7종.
+  Playwright·ffmpeg·faster-whisper(영어로 고정)·NumPy는 설치하지 않습니다.
+- **`skill.claude-animation`.** `buildwithhanif/claude-animation-skill`(MIT). 손그림 2D 애니메이션.
+  ffmpeg와 `@napi-rs/canvas`(스킬 폴더에서 `npm install`)는 설치하지 않습니다.
+- **`skill.data-story-charts`·`skill.system-diagram-animation`.** `PHANTOMTONYT/motion-design-skills`
+  (MIT)의 다섯 스킬 중 둘. Node 22+와 ffmpeg는 설치하지 않으며, 쓸 때 hyperframes·GSAP·Google Fonts를
+  받습니다.
+- **검증.** `npm test` 773 통과, 두 런처 dry-run과 두 번 실행 멱등, 스크래치 저장소에서 4종
+  설치·재실행 멱등·제거, `animate`의 cut-paper 데모 빌드.
+- **미검증.** MP4 렌더, 전역 실제 설치, macOS·Linux 설치.
+
 ## Blender Skills·주의 문구 강조 (2026-11-29, 2.26.0)
 
 - **`skill.blender-skills`.** `mromidev/claude-blender-skills`(MIT). Blender 영상을 기획·제작·렌더하는
