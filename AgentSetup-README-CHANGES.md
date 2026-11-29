@@ -5,6 +5,28 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## earshot, MotionSites, SkillSpector and Rust Anything (2026-11-29, 2.25.0)
+
+- **`skill.earshot`.** `Leonxlnx/earshot` (MIT), 2 skills that render sound effects in code and
+  listen to sound. Also runs `uv tool install` from git when `earshot` is not on PATH. The
+  `[listen]` extra and ffmpeg are not installed. Repository scope only.
+- **`skill.motionsites`.** `Motionsites-AI/claude-skill`. Builds landing pages from a real
+  MotionSites design. Instructions and scripts are MIT; examples and media are © MotionSites and
+  may not be redistributed as a collection, so they come from upstream at install time.
+  Playwright and the paid MotionSites MCP are not installed.
+- **`skill.skillspector`.** `NVIDIA/SkillSpector` (Apache-2.0), skill name skill-inspector.
+  Checks whether a skill is safe to install. Also runs `uv tool install --python 3.13` from git
+  when `skillspector` is not on PATH. Dependency checks query OSV.dev even with `--no-llm`.
+- **`skill.rust-anything`.** `erkamyaman/rust-anything` (MIT or Apache-2.0). Ports code to Rust
+  one unit at a time, checked against the recorded original. Also runs
+  `npm install -g rust-anything` when it is not on PATH. The Rust toolchain (cargo 1.97+), C
+  compiler and language runtimes are not installed, and the MCP server is not registered.
+- **Verified.** `npm test` 772 pass, both launcher dry runs; scratch repo install, idempotent
+  rerun and removal for MotionSites, SkillSpector and Rust Anything; a SkillSpector static scan
+  and Rust Anything `analyze` and `doctor` on Windows.
+- **Not verified.** A real port with Rust Anything, SkillSpector LLM analysis, global scope
+  installs, macOS and Linux. earshot was not reinstalled for this release.
+
 ## Security Audit and upstream corrections (2026-11-27, 2.24.0)
 
 - **`skill.security-audit`.** `cloudflare/security-audit-skill` (MIT). Answers security

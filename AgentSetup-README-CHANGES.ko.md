@@ -5,6 +5,26 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## earshot·MotionSites·SkillSpector·Rust Anything (2026-11-29, 2.25.0)
+
+- **`skill.earshot`.** `Leonxlnx/earshot`(MIT). 효과음을 코드로 렌더하고 소리를 듣는 스킬 2종.
+  PATH에 `earshot`이 없으면 `uv tool install`로 git에서 함께 깝니다. `[listen]` 추가 의존성과
+  ffmpeg는 설치하지 않습니다. 저장소 범위 전용.
+- **`skill.motionsites`.** `Motionsites-AI/claude-skill`. MotionSites의 실제 디자인을 고쳐 랜딩
+  페이지를 만듭니다. 지침·스크립트는 MIT, 예시·미디어는 © MotionSites로 모음 재배포가 금지되어
+  설치할 때 상류에서 받습니다. Playwright와 유료 MotionSites MCP는 설치하지 않습니다.
+- **`skill.skillspector`.** `NVIDIA/SkillSpector`(Apache-2.0), 스킬 이름 skill-inspector. 스킬을
+  설치해도 안전한지 검사합니다. PATH에 `skillspector`가 없으면 `uv tool install --python 3.13`으로
+  git에서 함께 깝니다. `--no-llm`에서도 의존성 검사가 OSV.dev를 조회합니다.
+- **`skill.rust-anything`.** `erkamyaman/rust-anything`(MIT 또는 Apache-2.0). 원본 동작을 기록해
+  대조하면서 한 단위씩 Rust로 이식합니다. PATH에 없으면 `npm install -g rust-anything`을 함께
+  실행합니다. Rust 툴체인(cargo 1.97+)·C 컴파일러·언어 런타임 설치와 MCP 등록은 하지 않습니다.
+- **검증.** `npm test` 772 통과, 두 런처 dry-run. MotionSites·SkillSpector·Rust Anything의 스크래치
+  저장소 설치·재실행 멱등·제거, Windows에서 SkillSpector 정적 스캔과 Rust Anything
+  `analyze`·`doctor` 실행.
+- **미검증.** Rust Anything의 실제 이식, SkillSpector LLM 분석, 전역 범위 설치, macOS·Linux.
+  earshot은 이번 릴리스에서 다시 설치해 보지 않았습니다.
+
 ## Security Audit·상류 기록 정정 (2026-11-27, 2.24.0)
 
 - **`skill.security-audit`.** `cloudflare/security-audit-skill`(MIT). 보안 질문과 부분 리뷰에
