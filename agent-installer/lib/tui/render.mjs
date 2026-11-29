@@ -16,6 +16,7 @@ export { cut, width }
 const ESC = String.fromCharCode(27)
 const DIM = `${ESC}[2m`
 const BOLD = `${ESC}[1m`
+const WARN = `${ESC}[1;31m`
 const REVERSE = `${ESC}[7m`
 const RESET = `${ESC}[0m`
 
@@ -312,7 +313,7 @@ export function render(state, opts = {}) {
   if (panel > 0) {
     lines.push(paint(DIM, '─'.repeat(w)))
     const room = panel - 1
-    const detail = detailLines(currentRow(state), { width: w, height: room, t })
+    const detail = detailLines(currentRow(state), { width: w, height: room, t, warn: (line) => paint(WARN, line) })
     const shown = detail.length > 0 ? detail : [paint(DIM, cut(t('detail.empty'), w))]
     for (const line of shown.slice(0, room)) lines.push(line)
     for (let i = shown.length; i < room; i++) lines.push('')

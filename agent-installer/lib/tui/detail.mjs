@@ -90,13 +90,16 @@ function unwiredLines(item, w, lead, t) {
   return out
 }
 
-function agentLines(row, w, t) {
+function agentLines(row, w, t, warn) {
   const item = row.item
   const lead = leadWidth(t)
   const out = [headLine(row, w, t)]
   // 대상 파일은 note보다 먼저 낸다 — MCP의 배선표가 "어느 파일에 쓰이나"를
   // 답하는 자리와 같은 몫이고, 산문보다 먼저 눈에 들어와야 한다.
   if (item.target) out.push(cut(`${pad(t('detail.target'), lead)}${item.target}`, w))
+  // 주의 문구는 note보다 먼저 낸다 — 패널이 낮아 뒤가 잘려도 이 줄은 남아야 한다.
+  const caution = `item.${item.id}.caution`
+  if (t.has?.(caution)) out.push(...wrap(t(caution), w).map(warn))
   if (item.note) out.push(...wrap(t(item.note), w))
   if (row.statusDetail) out.push(...wrap(row.statusDetail, w))
   out.push(...wiredLines(item, w, lead, t))
@@ -124,13 +127,14 @@ function actionLines(row, w) {
   return [cut(row.label, w), ...wrap(row.fullHint ?? row.hint ?? '', w)]
 }
 
-// 행 하나와 지면 크기를 받아 줄 배열을 돌려준다. 색도 커서도 모른다.
-export function detailLines(row, { width: columns = 80, height = 8, t = createT('en') } = {}) {
+// 행 하나와 지면 크기를 받아 줄 배열을 돌려준다. 색도 커서도 모른다 — 주의 줄을
+// 강조하는 법(warn)은 render가 넘긴다. 폭을 잰 뒤 줄마다 적용한다.
+export function detailLines(row, { width: columns = 80, height = 8, t = createT('en'), warn = (line) => line } = {}) {
   if (!row || height <= 0) return []
   const w = Math.max(20, columns)
   const lines = row.kind === 'action'
     ? actionLines(row, w)
-    : row.item?.category === 'design' ? designLines(row, w, t) : agentLines(row, w, t)
+    : row.item?.category === 'design' ? designLines(row, w, t) : agentLines(row, w, t, warn)
 
   if (lines.length <= height) return lines
   // 넘치면 조용히 자르지 않는다 — 남은 줄 수와 펼치는 길을 함께 알린다.

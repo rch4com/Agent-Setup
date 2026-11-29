@@ -88,6 +88,9 @@ export function agentHint(item, state, t = createT('en')) {
   // '.gitmessage'가 걸리지 않았다.
   if (item.target) parts.push(t('item.target', { path: item.target }))
   if (item.scope === 'user') parts.push(t('item.location.user'))
+  // 색이 없는 평평한 목록에서도 주의 문구는 note보다 앞에 둔다.
+  const caution = `item.${item.id}.caution`
+  if (t.has?.(caution)) parts.push(t(caution))
   // note는 이제 카탈로그 키다.
   if (item.note) parts.push(t(item.note))
   // 사유는 길어질 수 있어 맨 뒤에 둔다 — 앞의 커버리지가 이미 "빠진 게 있다"를

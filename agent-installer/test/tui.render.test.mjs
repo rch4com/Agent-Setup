@@ -343,3 +343,28 @@ test('도움말 화면은 모든 키를 담고 화면을 넘지 않는다', () =
   assert.match(text, /아무 키나/)
   for (const line of lines) assert.ok(width(line) <= 80, `넘침: ${line}`)
 })
+
+// ── 주의 문구 ─────────────────────────────────────────────────────────
+import { agentHint } from '../lib/tui/rows.mjs'
+
+test('주의 문구는 note보다 먼저, 컬러에서만 빨갛게 나온다', () => {
+  const item = { id: 'skill.blender-skills', category: 'skill', label: 'Blender Skills', scope: 'project', note: 'item.skill.blender-skills.note', supports: ['claude'], unsupported: {} }
+  const state = createState([{ kind: 'item', id: item.id, section: 'skill', label: item.label, hint: '', status: 'absent', item }])
+  const RED = `${String.fromCharCode(27)}[1;31m`
+  for (const lang of ['ko', 'en']) {
+    const t = createT(lang)
+    const opts = { width: 80, height: 24, t }
+    const colored = render(state, { ...opts, color: true })
+    const red = colored.filter((l) => l.startsWith(RED))
+    assert.ok(red.length > 0 && red[0].includes('! '), colored.join('\n'))
+    assert.ok(red.every((l) => l.endsWith(`${String.fromCharCode(27)}[0m`)), '색이 다음 줄로 샌다')
+    // 기본 패널에서 주의 문구가 잘리지 않는다.
+    assert.ok(red.map((l) => l.slice(RED.length, -4)).join(' ').replace(/\s/g, '').includes(t('item.skill.blender-skills.caution').replace(/\s/g, '')))
+    const plain = render(state, opts)
+    assert.ok(!plain.join('').includes(RED))
+    assert.ok(plain.some((l) => l.startsWith('! ')))
+    for (const l of plain) assert.ok(width(l) <= 80, l)
+    const hint = agentHint(item, { status: 'absent' }, t)
+    assert.ok(hint.indexOf('! ') !== -1 && hint.indexOf('! ') < hint.indexOf(t(item.note)))
+  }
+})
