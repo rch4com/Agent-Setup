@@ -5,6 +5,15 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Fast Anything (2026-11-30, 2.28.0)
+
+- **`skill.fast-anything`.** `EL4CTEO/fast-anything`(MIT). 앱을 프로파일해 느린 함수만 Rust로
+  이식하고 기록한 실제 호출로 대조합니다. PATH에 없으면 `npm install -g @el4cteo/fast-anything`을
+  함께 실행합니다. Rust 툴체인(1.85+)·앱 런타임·C/C++ 컴파일러·MCP 서버·상류 플러그인은 설치하지 않습니다.
+- **검증.** `npm test` 773 통과, 두 런처 dry-run과 두 번 실행 멱등, 스크래치 저장소에서
+  설치·재실행 멱등·제거, Windows에서 CLI 0.9.0으로 Python 예제의 scan·port·verify·enable·disable.
+- **미검증.** 전역 실제 설치, macOS·Linux 설치, Python 외 언어, `go --agent`.
+
 ## 모션 그래픽 스킬 4종 (2026-11-29, 2.27.0)
 
 - **`skill.animate`.** `cth9191/animate`(MIT). canvas 기반 절차적 단편 영상, 스타일 7종.

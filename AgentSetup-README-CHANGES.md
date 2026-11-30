@@ -5,6 +5,18 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Fast Anything (2026-11-30, 2.28.0)
+
+- **`skill.fast-anything`.** `EL4CTEO/fast-anything` (MIT). Profiles an app, ports only its slow
+  functions to Rust and checks them against recorded real calls. Also runs
+  `npm install -g @el4cteo/fast-anything` when it is not on PATH. The Rust toolchain (1.85+), the
+  app runtime, a C/C++ compiler, the MCP server and the upstream plugins are not installed.
+- **Verified.** `npm test` 773 passing, dry-run and idempotent double run of both launchers;
+  install, idempotent rerun and removal in a scratch repository; scan, port, verify, enable and
+  disable of the Python example on Windows with CLI 0.9.0.
+- **Not verified.** Real global install, macOS and Linux installs, languages other than Python,
+  `go --agent`.
+
 ## Four motion graphics skills (2026-11-29, 2.27.0)
 
 - **`skill.animate`.** `cth9191/animate` (MIT), procedural canvas short videos in 7 styles.
