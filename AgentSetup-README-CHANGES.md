@@ -5,6 +5,18 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## PM Skills (2026-12-02, 2.29.0)
+
+- **`plugin.pm-skills`.** `phuryn/pm-skills` (MIT). 69 product-management skills and 37 workflow
+  commands, installed as all 8 marketplace plugins into Claude Code (repo and global) and Codex
+  (global; skills only, because Codex plugins expose no commands). The retired `pm-ai-shipping`
+  shell is left out. OpenCode, Antigravity and Copilot are not wired: upstream offers them only a
+  manual copy, and the skill names (such as `code-review`) would clash in the shared directory.
+- **Verified.** `npm test` 773 passing, dry-run of both launchers; install, idempotent rerun and
+  removal at Claude Code repo scope in a scratch repository; `codex plugin add`/`remove` from the
+  marketplace with the plugin ids the detector reads.
+- **Not verified.** Claude Code global install through the installer, macOS and Linux.
+
 ## Fast Anything (2026-11-30, 2.28.0)
 
 - **`skill.fast-anything`.** `EL4CTEO/fast-anything` (MIT). Profiles an app, ports only its slow

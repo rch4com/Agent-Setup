@@ -5,6 +5,16 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## PM Skills (2026-12-02, 2.29.0)
+
+- **`plugin.pm-skills`.** `phuryn/pm-skills`(MIT). PM 스킬 69종과 워크플로 명령 37개를 마켓
+  플러그인 8개로 Claude Code(저장소·전역)와 Codex(전역)에 설치합니다. Codex는 플러그인이 명령을
+  노출하지 않아 스킬만 씁니다. 옮겨 간 `pm-ai-shipping` 껍데기는 넣지 않습니다. OpenCode·Antigravity·
+  Copilot은 상류가 수동 복사만 안내하고 공유 디렉터리에서 `code-review` 같은 이름이 부딪혀 배선하지 않습니다.
+- **검증.** `npm test` 773 통과, 두 런처 dry-run, 스크래치 저장소에서 Claude Code 저장소 범위
+  설치·재실행 멱등·제거, 마켓에서 `codex plugin add`/`remove`와 감지가 읽는 플러그인 id 확인.
+- **미검증.** 설치기를 통한 Claude Code 전역 설치, macOS·Linux.
+
 ## Fast Anything (2026-11-30, 2.28.0)
 
 - **`skill.fast-anything`.** `EL4CTEO/fast-anything`(MIT). 앱을 프로파일해 느린 함수만 Rust로
