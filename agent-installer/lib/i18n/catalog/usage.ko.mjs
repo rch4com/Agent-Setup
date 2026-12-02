@@ -9,6 +9,7 @@ export default {
   'item.plugin.cli-anything.usage': ['GUI·데스크톱 소프트웨어를 에이전트가 다룰 수 있는 Python CLI로 만들어 줌', '› /cli-anything:cli-anything ./gimp', '› /cli-anything:refine ./gimp "배치 처리와 필터"', '› /cli-anything:list'],
   'item.plugin.ecc.usage': ['계획·TDD·코드 리뷰·보안 점검 등 에이전트·스킬·훅을 대량으로 묶은 하니스', '› /ecc:plan "OAuth 로그인 추가"', '› /ecc:code-review', '› /ecc:security-scan'],
   'item.plugin.hyperframes.usage': ['HTML/CSS로 영상을 짜고 MP4로 렌더링하는 HeyGen 스킬 번들', '› hyperframes로 우리 앱 30초 홍보 영상 만들어줘', '› hyperframes로 이 대본에 움직이는 자막 입힌 영상 만들어줘', '› reverse-any-video로 이 영상을 hyperframes 프로젝트로 재현해줘'],
+  'item.plugin.pm-skills.usage': ['PM 프레임워크·워크플로: 발굴, 전략, PRD, OKR, GTM', '› /discover 원격 팀용 습관 관리 앱', '› /write-prd 오프라인 동기화 기능', '› swot-analysis 스킬로 우리 제품을 상위 경쟁사 셋과 비교해줘'],
   'item.plugin.impeccable.usage': ['프런트엔드 UI를 설계·비평·감사·다듬기까지 돕는 디자인 언어 스킬', '› impeccable로 이 설정 화면 critique 해줘', '› impeccable로 이 페이지 접근성·성능 audit 해줘', '› impeccable로 배포 전에 이 대시보드 polish 해줘'],
   'item.plugin.mattpocock-skills.usage': ['Matt Pocock의 엔지니어링 스킬 모음: 질문 공세, 스펙·티켓, TDD, 코드 리뷰 등', '› grill-me로 이 계획 허점 파고들어줘', '› to-spec으로 지금 논의한 내용 스펙 문서로 정리해줘', '› tdd 스킬로 이 기능 테스트부터 같이 짜자'],
   'item.plugin.ponytail.usage': ['필요 없는 추상화를 막고 가장 짧게 동작하는 코드를 쓰게 하는 규칙', '› ponytail 모드로 이 기능 최소한으로 구현해줘', '› ponytail-review로 내 마지막 커밋 리뷰해줘', '› ponytail-audit로 이 리포에서 지울 수 있는 것 찾아줘'],
