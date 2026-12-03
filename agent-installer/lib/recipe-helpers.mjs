@@ -1,8 +1,9 @@
 // 항목 파일이 거의 다 쓰는 레시피 세 갈래. 명령 문법은 2026-10-24 이 머신의
 // --help 실측(claude 2.1.304, codex-cli 0.163.0, agy)과 opencode.ai/docs/cli를
 // 따른다.
-import { existsSync, rmSync } from 'node:fs'
-import { homedir } from 'node:os'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { homedir, tmpdir } from 'node:os'
+import { basename, join } from 'node:path'
 import { configureAdapter } from './bootstrap/adapter.mjs'
 import { MANIFEST } from './bootstrap/manifest.mjs'
 import { repoPathStrict } from './context.mjs'
@@ -328,6 +329,55 @@ export function skillsAdd({ source, skill, anchor = null, trackUpstream = false 
     return trackUpstream && p.scope === 'project' && (await upstreamChanged(p.root, probeName)) ? 'stale' : true
   }
   return { recipes: { [SHARED]: byScope }, detect: { [SHARED]: detect } }
+}
+
+// 따옴표 없는 description 값을 JSON 문자열로 감싼다(YAML 큰따옴표와 호환).
+// 값에 `: `가 있으면 엄격한 YAML 파서(skills CLI)가 "Nested mappings are not
+// allowed"로 스킬을 건너뛴다. 이미 따옴표가 있으면 그대로 둔다.
+export function quoteDescription(text) {
+  const m = text.match(/^description: (.*)$/m)
+  if (!m || /^["']/.test(m[1])) return text
+  return text.replace(m[0], () => `description: ${JSON.stringify(m[1])}`)
+}
+
+// 상류가 스킬을 저장소 폴더가 아니라 zip 파일로만 내놓을 때. zip을 임시 폴더에
+// 받아 풀고, SKILL.md description을 따옴표로 감싼 뒤 그 로컬 폴더를 add한다.
+// 압축 해제는 Windows는 System32의 bsdtar(Git Bash의 GNU tar는 zip을 못 푼다),
+// macOS는 bsdtar인 tar, Linux는 unzip이다. 로컬 경로가 잠금 파일에 source로
+// 남으면 동료 머신에서 깨지므로 저장소 범위에서는 설치 직후 그 항목을 지운다 —
+// 감지는 디렉터리를 보므로 잠금이 없어도 설치됨으로 읽는다.
+export function zipSkillAdd({ url, skill }) {
+  const step = (addArgs, pruneProjectLock) => ({
+    describe: `download ${url}, unzip it, quote SKILL.md descriptions, then npx -y skills@latest add <dir> --skill ${skill} ${addArgs.join(' ')}`,
+    fn: async ({ root, exec }) => {
+      const dir = mkdtempSync(join(tmpdir(), 'zip-skill-'))
+      try {
+        const res = await fetch(url)
+        if (!res.ok) throw new LocalizedError('error.appInstall', { command: `GET ${url}`, output: `HTTP ${res.status}` })
+        const zip = join(dir, basename(new URL(url).pathname))
+        writeFileSync(zip, Buffer.from(await res.arrayBuffer()))
+        const out = join(dir, 'x')
+        mkdirSync(out)
+        if (process.platform === 'win32') await mustRun(exec, join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe'), ['-xf', zip, '-C', out])
+        else if (process.platform === 'darwin') await mustRun(exec, 'tar', ['-xf', zip, '-C', out])
+        else await mustRun(exec, 'unzip', ['-q', zip, '-d', out])
+        for (const f of readdirSync(out, { recursive: true })) {
+          if (basename(f) !== 'SKILL.md') continue
+          const file = join(out, f)
+          writeFileSync(file, quoteDescription(readFileSync(file, 'utf8')))
+        }
+        await mustRun(exec, 'npx', ['-y', 'skills@latest', 'add', out, '--skill', skill, ...addArgs], { cwd: root })
+        if (pruneProjectLock) pruneLock(root, [skill])
+      } finally {
+        rmSync(dir, { recursive: true, force: true })
+      }
+    },
+  })
+  const base = skillsAdd({ source: url, skill })
+  // update는 install과 같은 배열이라 함께 바뀐다.
+  base.recipes[SHARED].project.install[0] = step(['--agent', 'universal', '--yes', '--copy'], true)
+  base.recipes[SHARED].user.install[0] = step(['-g', '-a', ...SKILLS_AGENTS, '--yes', '--copy'], false)
+  return base
 }
 
 // 스킬이 구동하는 앱(바이너리)을 함께 보장한다. 앱 단계가 맨 앞이다 — 상류

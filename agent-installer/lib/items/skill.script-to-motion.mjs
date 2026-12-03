@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { defineRecipe, SHARED } from '../recipe.mjs'
-import { SKILLS_AGENTS, mustRun, skillsAdd } from '../recipe-helpers.mjs'
+import { SKILLS_AGENTS, mustRun, quoteDescription, skillsAdd } from '../recipe-helpers.mjs'
 import { pruneLock } from '../skills-registry.mjs'
 // kstost/script-to-motion(MIT). 저장소 루트의 SKILL.md 하나가 스킬이다
 // (name: script-to-motion). 대본·주제로 Fish Audio 내레이션이 입혀진 HTML/GSAP
@@ -19,12 +19,7 @@ import { pruneLock } from '../skills-registry.mjs'
 const SOURCE = 'https://github.com/kstost/script-to-motion'
 const SKILL = 'script-to-motion'
 
-// 따옴표 없는 description 값을 JSON 문자열로 감싼다(YAML 큰따옴표와 호환).
-export function quoteDescription(text) {
-  const m = text.match(/^description: (.*)$/m)
-  if (!m || /^["']/.test(m[1])) return text
-  return text.replace(m[0], () => `description: ${JSON.stringify(m[1])}`)
-}
+export { quoteDescription }
 
 // 복제본의 로컬 경로가 잠금 파일에 source로 남으면 커밋해서 나누는 파일이
 // 동료 머신에서 깨진다. 저장소 범위에서는 설치 직후 그 항목을 지운다 — 감지는

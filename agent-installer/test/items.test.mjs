@@ -15,7 +15,7 @@ const both = async () => [...await loadItems(), ...await loadItems({ scope: 'use
 
 test('loadItems: project 71개, user 55개를 id순으로', async () => {
   const project = await loadItems()
-  assert.equal(project.length, 89)
+  assert.equal(project.length, 99)
   const ids = project.map((i) => i.id)
   assert.deepEqual(ids, [...ids].sort())
   for (const id of [
@@ -25,14 +25,14 @@ test('loadItems: project 71개, user 55개를 id순으로', async () => {
     'skill.agent-browser', 'skill.agent-desktop', 'skill.animated-shorts', 'skill.iart-motion', 'skill.instagram-agent', 'skill.line-art-animation', 'skill.motion-design', 'skill.youtube-agent', 'skill.agent-handoff-manager', 'skill.archify', 'skill.caveman', 'skill.diagram-design', 'skill.ego-lite', 'skill.eli5', 'skill.find-skills',
     'skill.graphify', 'skill.gsd', 'skill.gstack', 'skill.hallmark', 'skill.html-plan', 'skill.i-have-adhd', 'skill.im-not-ai', 'skill.impeccable', 'skill.karpathy',
     'skill.mattpocock-skills', 'skill.mcp-builder', 'skill.officecli', 'skill.prompt-master', 'skill.remotion', 'skill.script-to-motion', 'skill.strix', 'skill.ghost-editor', 'skill.ffmpeg-skill', 'skill.claude-shorts', 'plugin.claude-code-setup', 'skill.modern-web-guidance',
-    'skill.superpowers', 'skill.taste', 'skill.unslop', 'skill.pstack', 'skill.astryx', 'skill.be-ambitious', 'skill.stitch-skills', 'skill.video-use', 'skill.stop-slop-ko', 'skill.skillevaluator', 'skill.skillspector', 'skill.rust-anything', 'skill.manim', 'mcp.blender', 'skill.linkedin-agent', 'skill.design-motion-principles', 'skill.rea-video', 'skill.hypit', 'skill.grim-prompter', 'mcp.cozyclay', 'skill.papercraft', 'skill.blueprint', 'skill.open-code-review', 'skill.inkworks', 'plugin.agency-agents', 'skill.sprite-stacking', 'skill.motionsites', 'skill.security-audit', 'skill.earshot', 'skill.blender-skills', 'skill.animate', 'skill.claude-animation', 'skill.data-story-charts', 'skill.system-diagram-animation', 'skill.fast-anything', 'plugin.pm-skills',
+    'skill.superpowers', 'skill.taste', 'skill.unslop', 'skill.pstack', 'skill.astryx', 'skill.be-ambitious', 'skill.stitch-skills', 'skill.video-use', 'skill.stop-slop-ko', 'skill.skillevaluator', 'skill.skillspector', 'skill.rust-anything', 'skill.manim', 'mcp.blender', 'skill.linkedin-agent', 'skill.design-motion-principles', 'skill.rea-video', 'skill.hypit', 'skill.grim-prompter', 'mcp.cozyclay', 'skill.papercraft', 'skill.blueprint', 'skill.open-code-review', 'skill.inkworks', 'plugin.agency-agents', 'skill.sprite-stacking', 'skill.motionsites', 'skill.security-audit', 'skill.earshot', 'skill.blender-skills', 'skill.animate', 'skill.claude-animation', 'skill.data-story-charts', 'skill.system-diagram-animation', 'skill.fast-anything', 'skill.clipper-free', 'skill.complete-history', 'skill.engineering-failures', 'skill.entire-history', 'skill.finance-documentary', 'skill.footage-editor', 'skill.heist-dark-history', 'skill.orbit-space', 'skill.sleepy-story', 'skill.floorplan', 'plugin.pm-skills',
   ]) assert.ok(ids.includes(id), id)
   // 전역 판은 같은 항목의 다른 범위로 합쳐졌다.
   for (const id of ['global.ponytail', 'global.superpowers', 'mcp.ai-memory']) assert.ok(!ids.includes(id), id)
   assert.ok(project.every((i) => i.scope === 'project'))
 
   const user = await loadItems({ scope: 'user' })
-  assert.equal(user.length, 69)
+  assert.equal(user.length, 79)
   const uids = user.map((i) => i.id)
   // 파일을 직접 쓰는 항목·저장소 전용 설치기·전역 제거를 추적 못 하는 스킬 묶음은 전역에 없다.
   for (const id of ['skill.gsd', 'skill.gstack', 'skill.superpowers', 'skill.pstack', 'skill.stitch-skills', 'skill.mattpocock-skills', 'skill.strix', 'skill.im-not-ai', 'skill.stop-slop-ko', 'skill.manim', 'skill.linkedin-agent', 'skill.grim-prompter', 'skill.earshot', 'skill.blender-skills', 'config.gitmessage.ko', 'config.gitmessage.en']) {
@@ -283,6 +283,41 @@ test('gstack은 .claude/skills가 저장소 밖을 가리키면 clone하지 않�
   assert.deepEqual(calls, [], '저장소 밖으로 나가는 clone을 실행했다')
   await assert.rejects(() => item.uninstall({ root, dryRun: false, exec, state: { present: ['claude'], targets: ['claude'] } }), /escapes|이탈/)
   assert.deepEqual(calls, [], '저장소 밖에서 제거 스크립트를 실행했다')
+})
+
+// zip으로만 배포되는 스킬: 받아서 풀고, description을 감싸고, 그 폴더를 add한 뒤
+// 저장소 범위에서는 임시 경로가 남은 잠금 항목을 지운다.
+test('zipSkillAdd: zip을 풀어 description을 감싸고 로컬 폴더를 add한 뒤 잠금 항목을 지운다', async () => {
+  const root = makeTempRepo()
+  const item = (await loadItems()).find((i) => i.id === 'skill.footage-editor')
+  const realFetch = globalThis.fetch
+  globalThis.fetch = async () => new Response(new Uint8Array([80, 75, 3, 4]))
+  const calls = []
+  let skillMd = null
+  const exec = async (cmd, args) => {
+    calls.push([cmd, ...args])
+    const out = args[args.indexOf(process.platform === 'linux' ? '-d' : '-C') + 1]
+    if (/tar|unzip/.test(cmd)) {
+      mkdirSync(join(out, 'claude-footage-editor'), { recursive: true })
+      writeFileSync(join(out, 'claude-footage-editor', 'SKILL.md'), '---\nname: claude-footage-editor\ndescription: edits footage: cuts\n---\n')
+    }
+    if (cmd === 'npx') {
+      skillMd = readFileSync(join(args[3], 'claude-footage-editor', 'SKILL.md'), 'utf8')
+      writeFileSync(join(root, 'skills-lock.json'), JSON.stringify({ version: 1, skills: { 'claude-footage-editor': { source: args[3] } } }))
+    }
+    return { ok: true, output: '' }
+  }
+  try {
+    await item.install({ root, dryRun: false, exec, state: { present: [], targets: ['shared'] } })
+  } finally {
+    globalThis.fetch = realFetch
+  }
+  const add = calls.find((c) => c[0] === 'npx')
+  assert.deepEqual(add.slice(1, 3), ['-y', 'skills@latest'])
+  assert.equal(add[3], 'add')
+  assert.deepEqual(add.slice(5), ['--skill', 'claude-footage-editor', '--agent', 'universal', '--yes', '--copy'])
+  assert.match(skillMd, /^description: "edits footage: cuts"$/m)
+  assert.ok(!existsSync(join(root, 'skills-lock.json')), '임시 경로가 든 잠금 항목이 남았다')
 })
 
 test('skill.script-to-motion: 따옴표 없는 description만 감싸고 이미 감쌌으면 그대로 둔다', async () => {
