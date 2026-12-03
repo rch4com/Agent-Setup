@@ -5,6 +5,25 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Video skills and Floorplan (2026-12-03, 2.30.0)
+
+- **Nine video skills.** `skill.clipper-free`, `skill.footage-editor`, `skill.complete-history`,
+  `skill.entire-history`, `skill.finance-documentary`, `skill.heist-dark-history`, `skill.orbit-space`,
+  `skill.engineering-failures` and `skill.sleepy-story` from `MoneyMasteryHub/free-claude-video-skills`.
+  Upstream ships the skills only as zips with invalid SKILL.md frontmatter YAML, so the new `zipSkillAdd`
+  downloads and unzips the zip at install time, quotes the description and adds the local folder (in repo
+  scope the temporary source is dropped from `skills-lock.json`). Upstream has no LICENSE and allows only
+  making your own videos, not re-uploading or selling the skills; the installer bundles no copy. Each skill
+  runs its own setup on first use.
+- **`skill.floorplan`.** `haydenschmitty/floorplan` (MIT). Draws an interactive plain-English map of an
+  app's codebase. It has no hooks and its plugin holds a single skill, so it is installed as a shared skill
+  instead of the Claude and Codex plugins, and all six CLIs see it.
+- **Verified.** `npm test` 774 passing, dry-run of both launchers; install, idempotent rerun and removal of
+  footage-editor, engineering-failures and floorplan in a scratch repository.
+- **Not verified.** Installer runs of the other seven video skills (only checked that `skills add --list`
+  finds all nine in the unzipped files), unzipping on macOS and Linux, the skills' setup and rendering, and
+  building a Floorplan map.
+
 ## PM Skills (2026-12-02, 2.29.0)
 
 - **`plugin.pm-skills`.** `phuryn/pm-skills` (MIT). 69 product-management skills and 37 workflow

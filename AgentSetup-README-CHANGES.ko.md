@@ -5,6 +5,23 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## 영상 스킬 9종·Floorplan (2026-12-03, 2.30.0)
+
+- **영상 스킬 9종.** `MoneyMasteryHub/free-claude-video-skills`의 `skill.clipper-free`·`skill.footage-editor`·
+  `skill.complete-history`·`skill.entire-history`·`skill.finance-documentary`·`skill.heist-dark-history`·
+  `skill.orbit-space`·`skill.engineering-failures`·`skill.sleepy-story`. 상류는 스킬을 zip으로만 배포하고
+  SKILL.md description이 잘못된 YAML이라, 새 `zipSkillAdd`가 설치할 때 zip을 받아 풀고 description을 감싼 뒤
+  로컬 폴더를 add합니다(저장소 범위에서는 임시 경로를 `skills-lock.json`에서 지움). 상류에 LICENSE가 없고
+  자기 영상 제작만 허용되며 재업로드·판매는 금지됩니다 — 설치기는 사본을 담지 않습니다. 각 스킬의 setup은
+  스킬이 처음 쓸 때 돌립니다.
+- **`skill.floorplan`.** `haydenschmitty/floorplan`(MIT). 앱 코드베이스를 쉬운 말로 된 대화형 구조 지도로
+  그립니다. 훅이 없고 플러그인 내용이 스킬 하나라 Claude·Codex 플러그인 대신 공유 스킬로 넣어 여섯 CLI가
+  모두 봅니다.
+- **검증.** `npm test` 774 통과, 두 런처 dry-run, 스크래치 저장소에서 footage-editor·engineering-failures·
+  floorplan 설치·재실행 멱등·제거.
+- **미검증.** 나머지 영상 스킬 7종의 설치기 경유 설치(zip을 직접 풀어 `skills add --list`로 9종 인식만 확인),
+  macOS·Linux 압축 해제, 스킬 setup·렌더와 Floorplan 지도 생성.
+
 ## PM Skills (2026-12-02, 2.29.0)
 
 - **`plugin.pm-skills`.** `phuryn/pm-skills`(MIT). PM 스킬 69종과 워크플로 명령 37개를 마켓
