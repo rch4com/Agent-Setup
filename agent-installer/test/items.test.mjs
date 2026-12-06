@@ -15,12 +15,12 @@ const both = async () => [...await loadItems(), ...await loadItems({ scope: 'use
 
 test('loadItems: project 71개, user 55개를 id순으로', async () => {
   const project = await loadItems()
-  assert.equal(project.length, 101)
+  assert.equal(project.length, 102)
   const ids = project.map((i) => i.id)
   assert.deepEqual(ids, [...ids].sort())
   for (const id of [
     'config.gitmessage.en', 'config.gitmessage.ko', 'mcp.graft', 'mcp.graphify', 'mcp.headroom',
-    'mcp.notion', 'mcp.supabase', 'mcp.vercel', 'plugin.ai-memory', 'plugin.cli-anything', 'plugin.ecc', 'plugin.hyperframes',
+    'mcp.notion', 'mcp.supabase', 'mcp.vercel', 'plugin.ai-memory', 'plugin.anidoodle', 'plugin.cli-anything', 'plugin.ecc', 'plugin.hyperframes',
     'plugin.impeccable', 'plugin.mattpocock-skills', 'plugin.ponytail', 'plugin.superpowers', 'plugin.understand-anything',
     'skill.agent-browser', 'skill.agent-desktop', 'skill.animated-shorts', 'skill.iart-motion', 'skill.instagram-agent', 'skill.line-art-animation', 'skill.motion-design', 'skill.youtube-agent', 'skill.agent-handoff-manager', 'skill.archify', 'skill.caveman', 'skill.diagram-design', 'skill.ego-lite', 'skill.eli5', 'skill.find-skills',
     'skill.graphify', 'skill.gsd', 'skill.gstack', 'skill.hallmark', 'skill.html-plan', 'skill.i-have-adhd', 'skill.im-not-ai', 'skill.impeccable', 'skill.karpathy',
@@ -32,7 +32,7 @@ test('loadItems: project 71개, user 55개를 id순으로', async () => {
   assert.ok(project.every((i) => i.scope === 'project'))
 
   const user = await loadItems({ scope: 'user' })
-  assert.equal(user.length, 81)
+  assert.equal(user.length, 82)
   const uids = user.map((i) => i.id)
   // 파일을 직접 쓰는 항목·저장소 전용 설치기·전역 제거를 추적 못 하는 스킬 묶음은 전역에 없다.
   for (const id of ['skill.gsd', 'skill.gstack', 'skill.superpowers', 'skill.pstack', 'skill.stitch-skills', 'skill.mattpocock-skills', 'skill.strix', 'skill.im-not-ai', 'skill.stop-slop-ko', 'skill.manim', 'skill.linkedin-agent', 'skill.grim-prompter', 'skill.earshot', 'skill.blender-skills', 'config.gitmessage.ko', 'config.gitmessage.en']) {
