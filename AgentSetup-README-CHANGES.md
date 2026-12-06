@@ -5,6 +5,20 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## anidoodle (2026-12-07, 2.32.0)
+
+- **`plugin.anidoodle`.** `alexgreensh/anidoodle` (Apache-2.0). A plugin with one skill that draws stills,
+  drawing timelapses, films, explainers and interactive web animations in code, in 32 styles or 3D, with
+  scores composed in code. Installed as a marketplace plugin for Claude Code (repo and global) and Codex
+  (global). No hooks or MCP; the Claude marketplace fetches the whole repository (about 71MB). Node 20+, the
+  engine's npm install and Chromium, ffmpeg, the optional instrument sound pack, narration (kokoro-tts or
+  `OPENAI_API_KEY`/`ELEVENLABS_API_KEY`) and whisper.cpp are not installed. OpenCode, Antigravity and
+  Copilot get only a manual copy of the skill folder upstream, so they are not wired.
+- **Verified.** `npm test` 774 passing, dry-run of both launchers; Claude repo install, idempotent rerun and
+  removal in a scratch repository; `codex plugin add`, `list` and `remove` run by hand.
+- **Not verified.** Codex global install through the installer, engine rendering and narration, and installs
+  on macOS and Linux.
+
 ## pixelcore and Animated Documentary (2026-12-06, 2.31.0)
 
 - **`skill.pixelcore`.** `xikhar/pixelcore` (MIT). Builds lit, layered, moving pixel art scenes, games,

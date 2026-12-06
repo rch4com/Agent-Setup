@@ -5,6 +5,18 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## anidoodle (2026-12-07, 2.32.0)
+
+- **`plugin.anidoodle`.** `alexgreensh/anidoodle`(Apache-2.0). 32개 화풍이나 3D로 스틸·드로잉 타임랩스·
+  영화·설명 영상·웹 인터랙션 애니메이션을 코드로 그리고 음악도 코드로 짜는 스킬 하나를 담은 플러그인입니다.
+  Claude Code(저장소·전역)와 Codex(전역)에 마켓 플러그인으로 설치합니다. 훅·MCP는 없고, Claude 마켓은
+  저장소 전체(약 71MB)를 받습니다. Node 20+, 엔진의 npm install과 Chromium, ffmpeg, 선택 악기 음원 팩,
+  내레이션(kokoro-tts 또는 `OPENAI_API_KEY`·`ELEVENLABS_API_KEY`), whisper.cpp는 설치하지 않습니다.
+  OpenCode·Antigravity·Copilot은 상류가 스킬 폴더 복사만 안내해 배선하지 않습니다.
+- **검증.** `npm test` 774 통과, 두 런처 dry-run, 스크래치 저장소에서 Claude 프로젝트 설치·재실행 멱등·제거,
+  `codex plugin add`·`list`·`remove` 직접 실측.
+- **미검증.** 설치기를 통한 Codex 전역 설치, 엔진 렌더·내레이션, macOS·Linux 설치.
+
 ## pixelcore·Animated Documentary (2026-12-06, 2.31.0)
 
 - **`skill.pixelcore`.** `xikhar/pixelcore`(MIT). 의존성 없는 WebGL2 엔진으로 빛과 층, 움직임이 있는
