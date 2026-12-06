@@ -5,6 +5,20 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## pixelcore·Animated Documentary (2026-12-06, 2.31.0)
+
+- **`skill.pixelcore`.** `xikhar/pixelcore`(MIT). 의존성 없는 WebGL2 엔진으로 빛과 층, 움직임이 있는
+  픽셀 아트 장면·게임·루프·포스터·UI·캐릭터를 만듭니다. 스크립트에 Node 22+와 Chrome·Chromium이
+  필요하고(ffmpeg는 MP4·GIF용 선택) 설치기는 이들을 깔지 않습니다. 스킬 폴더는 갤러리 포함 약 16MB입니다.
+- **`skill.animated-documentary`.** `generalizingai/claude-animated-documentary-skill`(MIT). Remotion
+  코드로 3~12분짜리 실화 만화 다큐멘터리를 만듭니다. 처음 쓸 때 스킬이 Remotion 스타터를 작업 폴더로
+  복사해 `npm install`하고(Node 18+), 내레이션은 Python 3과 유료 ElevenLabs API(`ELEVENLABS_API_KEY`),
+  믹스는 ffmpeg를 씁니다. 설치기는 이들을 깔지 않습니다. 규모가 큰 회사는 Remotion 회사 라이선스가
+  필요합니다.
+- **검증.** `npm test` 774 통과, 두 런처 dry-run, 스크래치 저장소에서 두 항목 설치·재실행 멱등·제거.
+- **미검증.** pixelcore `selftest.mjs`와 렌더, Animated Documentary 스타터 설치·Remotion 렌더·ElevenLabs
+  내레이션, macOS·Linux 설치.
+
 ## 영상 스킬 9종·Floorplan (2026-12-03, 2.30.0)
 
 - **영상 스킬 9종.** `MoneyMasteryHub/free-claude-video-skills`의 `skill.clipper-free`·`skill.footage-editor`·

@@ -5,6 +5,22 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## pixelcore and Animated Documentary (2026-12-06, 2.31.0)
+
+- **`skill.pixelcore`.** `xikhar/pixelcore` (MIT). Builds lit, layered, moving pixel art scenes, games,
+  loops, posters, UI screens and characters on a bundled zero-dependency WebGL2 engine. Its scripts need
+  Node 22+ and Chrome or Chromium (ffmpeg optional for MP4 and GIF); the installer installs none of these.
+  The skill folder is about 16MB including its gallery.
+- **`skill.animated-documentary`.** `generalizingai/claude-animated-documentary-skill` (MIT). Makes a 3 to
+  12 minute true-story cartoon documentary in Remotion code. On first use the skill copies its Remotion
+  starter into the working folder and runs `npm install` (Node 18+); narration uses Python 3 and the paid
+  ElevenLabs API (`ELEVENLABS_API_KEY`), and mixing uses ffmpeg. The installer installs none of these.
+  Larger companies need a Remotion company license.
+- **Verified.** `npm test` 774 passing, dry-run of both launchers; install, idempotent rerun and removal of
+  both items in a scratch repository.
+- **Not verified.** pixelcore's `selftest.mjs` and rendering, the Animated Documentary starter install,
+  Remotion render and ElevenLabs narration, and installs on macOS and Linux.
+
 ## Video skills and Floorplan (2026-12-03, 2.30.0)
 
 - **Nine video skills.** `skill.clipper-free`, `skill.footage-editor`, `skill.complete-history`,
