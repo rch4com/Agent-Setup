@@ -93,6 +93,8 @@ export default {
   'item.skill.superpowers.usage': ['브레인스토밍→계획→TDD→리뷰로 이어지는 개발 워크플로 스킬 14종', '› superpowers로 이 기능 설계부터 같이 해줘', '› superpowers의 systematic-debugging으로 이 버그 원인 찾아줘', '› superpowers로 이 스펙의 구현 계획을 써줘'],
   'item.skill.taste.usage': ['AI 티 안 나는 랜딩·포트폴리오·회사 사이트 프런트엔드를 만들어 주는 디자인 스킬', '› design-taste-frontend로 우리 SaaS 랜딩 페이지 만들어줘', '› taste 스킬로 이 포트폴리오 사이트 다시 디자인해줘', '› design-taste-frontend 기준으로 이 히어로 섹션 고쳐줘'],
   'item.skill.extract-taste.usage': ['사이트·이미지·영상의 스타일을 살아 있는 코드 캔버스로 뽑는다', '› extract-taste로 https://linear.app 의 취향을 뽑아줘', '› extract-taste로 이 스크린샷의 스타일을 분석해줘', '› taste/에 있는 캔버스 스타일로 가격 페이지 만들어줘'],
+  'item.skill.opengame.usage': ['브리프나 템플릿으로 브라우저 게임을 만들고 플레이테스트·게시 (로컬 OpenGame 앱 필요)', '› opengame 설치하고 Game Studio 연결해줘', '› opengame으로 고리를 막대 사이에 옮기는 세로형 퍼즐 5단계 만들어줘', '› opengame으로 이 게임 플레이테스트하고 공유 링크 만들어줘'],
+  'item.skill.autoclip.usage': ['장영상·링크를 자막·표지 붙은 숏폼과 게시 묶음으로 (mcp.autoclip 필요)', '› autoclip으로 이 팟캐스트 mp4를 틱톡·쇼츠용 세로 클립으로 만들어줘', '› autoclip으로 이 YouTube 인터뷰 링크에서 자막 입힌 릴스 만들어줘', '› autoclip으로 만든 클립의 표지랑 게시 문안 묶음 만들어줘'],
   'item.skill.unslop.usage': ['보라색 그라데이션·글로우 같은 AI 티 나는 UI를 제품에 맞는 방향으로 다시 디자인', '› unslop으로 이 대시보드 AI 티 좀 빼줘', '› unslop 스킬로 이 랜딩 페이지 다시 디자인해줘', '› 이 화면 unslop 해줘, 간격이랑 색부터 정리해줘'],
   'item.skill.video-use.usage': ['대화로 영상 편집: 군더더기 컷, 색보정, 자막, 오버레이 애니메이션까지', '› video-use로 videos/ 폴더 촬영본 편집 계획부터 세워줘', '› video-use로 이 인터뷰에서 음, 어 같은 말 잘라줘', '› video-use로 이 튜토리얼 영상에 자막 입혀줘'],
   'item.skill.youtube-agent.usage': ['유튜브 대본·제목·썸네일·편집 목록·쇼츠·리텐션 분석을 돕는 스킬 11종', '› yt-script로 이 아이디어를 유튜브 대본으로 써줘', '› yt-package로 이 영상 제목이랑 썸네일 문구 짝지어줘', '› yt-retention으로 이 리텐션 내보내기 파일 분석해줘'],
