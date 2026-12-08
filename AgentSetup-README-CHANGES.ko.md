@@ -5,6 +5,15 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Extract Taste (2026-12-08, 2.33.0)
+
+- **`skill.extract-taste`.** `ibelick/skills`(MIT)의 `extract-taste`. 웹사이트·이미지·영상·앱 같은 시각
+  참고 자료의 팔레트·글꼴·타입 스케일·대표 장면·핵심 요소를 실제 코드로 다시 만든 캔버스를 `taste/<출처>/`에
+  씁니다. 스킬 하나만 공유 `.agents/skills`에 복사합니다(훅 없음, 약 95KB). 같은 저장소의 다른 스킬 13개와
+  플러그인 파일은 설치하지 않습니다. 측정 스크립트용 Chrome·Edge·Chromium과 영상용 ffmpeg는 설치하지 않습니다.
+- **검증.** `npm test` 774 통과, 두 런처 dry-run, 스크래치 저장소에서 설치·`--list`·제거.
+- **미검증.** 런처 2회 실행 멱등성, 스킬로 실제 사이트 측정, macOS·Linux 설치.
+
 ## anidoodle (2026-12-07, 2.32.0)
 
 - **`plugin.anidoodle`.** `alexgreensh/anidoodle`(Apache-2.0). 32개 화풍이나 3D로 스틸·드로잉 타임랩스·

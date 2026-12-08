@@ -5,6 +5,18 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Extract Taste (2026-12-08, 2.33.0)
+
+- **`skill.extract-taste`.** `extract-taste` from `ibelick/skills` (MIT). Turns a visual reference (a website,
+  image, video or app) into a canvas of its palette, fonts, type scale, signature moment and key elements
+  rebuilt in real code under `taste/<source>/`. Copies only this skill into the shared `.agents/skills` (no
+  hooks, about 95KB); the other 13 skills and the plugin files are not installed. Chrome, Edge or Chromium for
+  the measure script and ffmpeg for video are not installed.
+- **Verified.** `npm test` 774 passing, dry-run of both launchers; install, `--list` and removal in a scratch
+  repository.
+- **Not verified.** Idempotent second launcher run, measuring a real site with the skill, and installs on
+  macOS and Linux.
+
 ## anidoodle (2026-12-07, 2.32.0)
 
 - **`plugin.anidoodle`.** `alexgreensh/anidoodle` (Apache-2.0). A plugin with one skill that draws stills,
