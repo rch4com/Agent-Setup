@@ -5,6 +5,26 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## OpenGame, Sculta and AutoClip (2026-12-08, 2.34.0)
+
+- **`skill.opengame`.** Copies only the `opengame` entry skill from the lightweight `skills` branch of
+  `nexu-io/opengame` (Apache-2.0) into the shared `.agents/skills` (no hooks). The app that builds browser games
+  (a clone of main, `npm ci`, the Studio build and registering `mcp.ts` as a stdio MCP server, with Node 22.18+,
+  Git LFS, Chrome and FFmpeg) is not installed; the skill walks the agent through it. The `opendesign`,
+  `openmotion-game` and `openmotion-media` skills on the same branch are left out.
+- **`mcp.sculta`.** Registers the headless 3D modeling engine from `wrong-nebula/sculta` (formerly `forma`,
+  GPL-3.0) as `npx -y -p sculta-3d sculta-mcp` (stdio, Node 18+). It is WASM, so no other runtime and no
+  network calls. File access is unrestricted by default; confine it with `--root` or `SCULTA_MCP_ROOT`.
+- **`mcp.autoclip` and `skill.autoclip`.** The official MCP server of `zhouxiaoka/autoclip` (MIT),
+  `uvx autoclip-mcp` (Python 3.11+, needs uv and `ffmpeg`), and its `autoclip` usage skill. Installed
+  separately instead of the upstream plugin so every CLI can use them. The PyPI build carries no PostHog or
+  Sentry keys, so it sends nothing. `template-cloner` and `product-board` are not installed.
+- **Verified.** `npm test` 774 passing, dry-run of both launchers; per item in a scratch repository: install,
+  idempotent rerun, `--list` and removal. `sculta-mcp` (4 tools) and `autoclip-mcp` (21 tools) answered
+  `tools/list`.
+- **Not verified.** Global-scope installs, installing and connecting the OpenGame app, real modeling or
+  clipping jobs, and installs on macOS and Linux.
+
 ## Extract Taste (2026-12-08, 2.33.0)
 
 - **`skill.extract-taste`.** `extract-taste` from `ibelick/skills` (MIT). Turns a visual reference (a website,

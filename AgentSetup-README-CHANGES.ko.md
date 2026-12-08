@@ -5,6 +5,23 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## OpenGame·Sculta·AutoClip (2026-12-08, 2.34.0)
+
+- **`skill.opengame`.** `nexu-io/opengame`(Apache-2.0)의 경량 `skills` 브랜치에서 진입 스킬 `opengame`만
+  공유 `.agents/skills`에 복사합니다(훅 없음). 브라우저 게임 제작에 필요한 앱(main clone·`npm ci`·Studio 빌드·
+  `mcp.ts` stdio MCP 등록, Node 22.18+·Git LFS·Chrome·FFmpeg)은 설치하지 않고 스킬이 에이전트에게 안내합니다.
+  같은 브랜치의 `opendesign`·`openmotion-game`·`openmotion-media`는 넣지 않습니다.
+- **`mcp.sculta`.** `wrong-nebula/sculta`(옛 이름 `forma`, GPL-3.0)의 헤드리스 3D 모델링 엔진을
+  `npx -y -p sculta-3d sculta-mcp`(stdio, Node 18+)로 등록합니다. WASM이라 다른 런타임·네트워크 호출이 없습니다.
+  파일 접근은 기본으로 제한이 없어 `--root`나 `SCULTA_MCP_ROOT`로 묶어야 합니다.
+- **`mcp.autoclip`·`skill.autoclip`.** `zhouxiaoka/autoclip`(MIT)의 공식 MCP 서버 `uvx autoclip-mcp`
+  (Python 3.11+, uv·`ffmpeg` 필요)와 사용 스킬 `autoclip`입니다. 상류 플러그인 대신 둘을 따로 넣어 모든 CLI에서
+  씁니다. PyPI 판은 PostHog·Sentry 키가 없어 아무것도 보내지 않습니다. `template-cloner`·`product-board`는
+  설치하지 않습니다.
+- **검증.** `npm test` 774 통과, 두 런처 dry-run, 스크래치 저장소에서 항목마다 설치·재실행 멱등·`--list`·제거.
+  `sculta-mcp`(도구 4개)와 `autoclip-mcp`(도구 21개)는 `tools/list`로 응답을 확인했습니다.
+- **미검증.** 전역 범위 설치, OpenGame 앱 설치·연결, 실제 모델링·클리핑 작업, macOS·Linux 설치.
+
 ## Extract Taste (2026-12-08, 2.33.0)
 
 - **`skill.extract-taste`.** `ibelick/skills`(MIT)의 `extract-taste`. 웹사이트·이미지·영상·앱 같은 시각
