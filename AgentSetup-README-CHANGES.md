@@ -5,6 +5,21 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Agent Reach (2026-12-09, 2.35.0)
+
+- **`skill.agent-reach`.** The `agent-reach` skill from `Panniantong/Agent-Reach` (MIT) for read-only search
+  and reading across X, Reddit, YouTube (transcripts), GitHub, Bilibili, Xiaohongshu, V2EX and more. The skill
+  calls the CLI, so when `agent-reach` is not on PATH the upstream release zip is installed with
+  `uv tool install` (the PyPI package of the same name is a different project and is not used). `agent-reach
+  setup`, which installs default channel tools and links the skill into every AI's global folder, is not run.
+  Removal deletes only the skill; remove the CLI with `uv tool uninstall agent-reach`.
+- **Game-Anything guidance.** `HKUDS/Game-Anything` skills depend on the `ga` CLI and package templates in
+  the workspace, so it is listed under "Apps installed separately" with install steps instead of as an item.
+- **Verified.** `npm test` 774 passing, dry-run of both launchers; install, idempotent rerun, `--list` and
+  removal in a scratch repository; release-zip install, `version` and `upgrade` in an isolated uv tool folder.
+- **Not verified.** Whether `uv tool upgrade` follows a new release, global-scope installs, and installs on
+  macOS and Linux.
+
 ## OpenGame, Sculta and AutoClip (2026-12-08, 2.34.0)
 
 - **`skill.opengame`.** Copies only the `opengame` entry skill from the lightweight `skills` branch of

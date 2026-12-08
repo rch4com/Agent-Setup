@@ -5,6 +5,19 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Agent Reach (2026-12-09, 2.35.0)
+
+- **`skill.agent-reach`.** `Panniantong/Agent-Reach`(MIT)의 `agent-reach` 스킬. X·Reddit·YouTube(자막)·GitHub·
+  Bilibili·小红书·V2EX 등을 읽기 전용으로 검색·열람합니다. 스킬이 CLI를 부르므로 PATH에 `agent-reach`가 없으면
+  상류 릴리스 zip을 `uv tool install`로 함께 깝니다(PyPI의 동명 패키지는 다른 프로젝트라 쓰지 않음). 기본 채널
+  도구를 깔고 스킬을 각 AI 전역 폴더에 링크하는 `agent-reach setup`은 돌리지 않습니다. 제거는 스킬만 지우며
+  CLI는 `uv tool uninstall agent-reach`로 지웁니다.
+- **Game-Anything 안내.** `HKUDS/Game-Anything`은 스킬이 작업 폴더의 `ga` CLI와 패키지 템플릿에 의존해
+  설치기 항목 대신 "따로 설치하는 앱" 표에 설치 방법만 적었습니다.
+- **검증.** `npm test` 774 통과, 두 런처 dry-run, 스크래치 저장소에서 설치·재실행 멱등·`--list`·제거, 격리된
+  uv 도구 폴더에서 릴리스 zip 설치·`version`·`upgrade`.
+- **미검증.** 새 릴리스가 나왔을 때 `uv tool upgrade`가 따라가는지, 전역 범위 설치, macOS·Linux 설치.
+
 ## OpenGame·Sculta·AutoClip (2026-12-08, 2.34.0)
 
 - **`skill.opengame`.** `nexu-io/opengame`(Apache-2.0)의 경량 `skills` 브랜치에서 진입 스킬 `opengame`만
