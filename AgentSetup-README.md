@@ -658,6 +658,7 @@ paths, and they stop working. Follow the upstream README to install.
 |---|---|---|---|
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (AGPL-3.0) | Agent-driven video production pipeline | Python 3.10+, FFmpeg, Node 22.23.4+. Keys for paid generation services (HeyGen, ElevenLabs, …) | `git clone`, then `make setup`, and open your agent in that folder |
 | [MiroFish](https://github.com/666ghj/MiroFish) (AGPL-3.0) | Web app that predicts reactions and outcomes with multi-agent simulation | An OpenAI-compatible LLM key and a Zep key (`.env`). From source: Node 18+, Python 3.11–3.12, uv | Fill in `.env`, then `docker compose up -d` (http://localhost:3000) or `npm run setup:all` and `npm run dev`. Simulations use many tokens |
+| [Game-Anything](https://github.com/HKUDS/Game-Anything) (MIT) | Studio harness that builds browser games whose rules encode a concept you want to learn (35 skills and the `ga` CLI) | Node 20.10+, Git Bash on Windows. Chromium for automated browser checks, Python 3.10+ for the agent training API | `git clone`, then `npm install` and `bash scripts/install.sh <game workspace>`, which puts `ga`, the skills and `AGENTS.md` in that folder; open your agent there and say "Use ga-start to make a game about …". Use a dedicated folder, not the repository you develop in |
 
 ### Operating principles
 

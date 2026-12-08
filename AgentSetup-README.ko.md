@@ -609,6 +609,7 @@ codex plugin add ponytail@ponytail
 |---|---|---|---|
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) (AGPL-3.0) | 에이전트로 영상을 만드는 제작 파이프라인 | Python 3.10+, FFmpeg, Node 22.23.4+. 유료 생성 서비스(HeyGen·ElevenLabs 등)는 각 키 | `git clone` 후 `make setup`, 그 폴더에서 에이전트를 엽니다 |
 | [MiroFish](https://github.com/666ghj/MiroFish) (AGPL-3.0) | 다중 에이전트 시뮬레이션으로 반응·결과를 예측하는 웹앱 | OpenAI 호환 LLM 키와 Zep 키(`.env`). 소스 실행은 Node 18+, Python 3.11~3.12, uv | `.env`를 채운 뒤 `docker compose up -d`(http://localhost:3000) 또는 `npm run setup:all`·`npm run dev`. 시뮬레이션이 토큰을 많이 씁니다 |
+| [Game-Anything](https://github.com/HKUDS/Game-Anything) (MIT) | 배우고 싶은 개념의 규칙을 그대로 담은 브라우저 게임을 만드는 스튜디오 하네스(스킬 35개와 `ga` CLI) | Node 20.10+, Git Bash(Windows). 브라우저 자동 점검은 Chromium, 에이전트 학습 API는 Python 3.10+ | `git clone` 후 `npm install`, `bash scripts/install.sh <게임 작업 폴더>`로 그 폴더에 `ga`와 스킬·`AGENTS.md`를 깔고, 그 폴더에서 에이전트를 열어 "ga-start로 …에 관한 게임을 만들어줘"라고 합니다. 개발 중인 저장소가 아니라 전용 폴더를 쓰세요 |
 
 ### 동작 원칙
 
