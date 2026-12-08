@@ -66,6 +66,7 @@ export default {
   'item.skill.script-to-motion.usage': ['대본이나 주제를 Fish Audio 내레이션이 입혀진 HTML/GSAP 모션그래픽 영상으로 제작', '› script-to-motion으로 이 대본을 모션그래픽 영상으로 만들어줘', '› script-to-motion으로 AI 에이전트를 소개하는 영상 만들어줘', '› script-to-motion으로 이 기획서를 내레이션 영상으로 바꿔줘'],
   'item.skill.security-audit.usage': ['질문 하나부터 전체 감사까지, 소스 근거 중심의 Cloudflare 보안 리뷰', '› security-audit로 이 로그인 핸들러에 인증 우회가 있는지 봐줘', '› security-audit로 이 파일 업로드 엔드포인트가 안전한지 검토해줘', '› security-audit로 이 저장소 전체 보안 감사 해줘'],
   'item.skill.skillevaluator.usage': ['NVIDIA SkillEvaluator로 에이전트 스킬(SKILL.md)을 검증·채점하고 결과를 해석', '› skillevaluator로 이 SKILL.md를 검증해줘', '› skillevaluator용 evals.json 테스트 케이스를 써줘', '› skillevaluator 벤치마크 리포트 결과를 해석해줘'],
+  'item.skill.agent-reach.usage': ['X·Reddit·YouTube·Bilibili·小红书 등을 읽기 전용으로 검색·열람', '› agent-reach로 이 YouTube 영상 자막 가져와서 요약해줘', '› agent-reach로 Reddit에서 이 라이브러리 평판 찾아줘', '› agent-reach로 이 小红书 글이랑 댓글 읽어줘'],
   'item.skill.rust-anything.usage': ['원본 동작을 기록해 대조하면서 코드를 한 단위씩 Rust로 이식', '› rust-anything으로 이 저장소에서 먼저 Rust로 옮길 부분의 순위를 매겨줘', '› rust-anything으로 python3 app.py의 가장 느린 함수를 이식해 빠르게 만들어줘', '› rust-anything으로 이 CLI 전체를 Rust로 옮길 계획을 세워줘'],
   'item.skill.fast-anything.usage': ['느린 함수만 Rust로 이식하고 실제 호출로 대조', '› fast-anything으로 python app.py에서 가장 느린 함수를 찾아줘', '› fast-anything으로 node app.ts의 느린 함수를 Rust로 이식하고 전후 시간을 재줘', '› fast-anything으로 켠 이식을 꺼서 원래 코드로 되돌려줘'],
   'item.skill.clipper-free.usage': ['게임 방송을 하이라이트 세로 클립으로 자르고 바이럴 점수를 매긴다', '› clipper로 이 방송 VOD에서 제일 웃긴 장면을 클립으로 만들어줘', '› clipper로 이 GTA 플레이 영상을 틱톡용 세로 클립으로 잘라줘', '› clipper로 만든 클립들의 바이럴 점수를 비교해줘'],
