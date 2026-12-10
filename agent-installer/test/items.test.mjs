@@ -15,7 +15,7 @@ const both = async () => [...await loadItems(), ...await loadItems({ scope: 'use
 
 test('loadItems: project 71개, user 55개를 id순으로', async () => {
   const project = await loadItems()
-  assert.equal(project.length, 108)
+  assert.equal(project.length, 109)
   const ids = project.map((i) => i.id)
   assert.deepEqual(ids, [...ids].sort())
   for (const id of [
@@ -25,14 +25,14 @@ test('loadItems: project 71개, user 55개를 id순으로', async () => {
     'skill.agent-browser', 'skill.agent-desktop', 'skill.animated-shorts', 'skill.iart-motion', 'skill.instagram-agent', 'skill.line-art-animation', 'skill.motion-design', 'skill.youtube-agent', 'skill.agent-handoff-manager', 'skill.archify', 'skill.caveman', 'skill.diagram-design', 'skill.ego-lite', 'skill.eli5', 'skill.find-skills',
     'skill.graphify', 'skill.gsd', 'skill.gstack', 'skill.hallmark', 'skill.html-plan', 'skill.i-have-adhd', 'skill.im-not-ai', 'skill.impeccable', 'skill.karpathy',
     'skill.mattpocock-skills', 'skill.mcp-builder', 'skill.officecli', 'skill.prompt-master', 'skill.remotion', 'skill.script-to-motion', 'skill.strix', 'skill.ghost-editor', 'skill.ffmpeg-skill', 'skill.claude-shorts', 'plugin.claude-code-setup', 'skill.modern-web-guidance',
-    'skill.superpowers', 'skill.taste', 'skill.extract-taste', 'skill.opengame', 'skill.agent-reach', 'skill.unslop', 'skill.pixelcore', 'skill.animated-documentary', 'skill.pstack', 'skill.astryx', 'skill.be-ambitious', 'skill.stitch-skills', 'skill.video-use', 'skill.stop-slop-ko', 'skill.skillevaluator', 'skill.skillspector', 'skill.rust-anything', 'skill.manim', 'mcp.blender', 'mcp.sculta', 'mcp.autoclip', 'skill.autoclip', 'skill.linkedin-agent', 'skill.design-motion-principles', 'skill.rea-video', 'skill.hypit', 'skill.grim-prompter', 'mcp.cozyclay', 'skill.papercraft', 'skill.blueprint', 'skill.open-code-review', 'skill.inkworks', 'plugin.agency-agents', 'skill.sprite-stacking', 'skill.motionsites', 'skill.security-audit', 'skill.earshot', 'skill.blender-skills', 'skill.animate', 'skill.claude-animation', 'skill.data-story-charts', 'skill.system-diagram-animation', 'skill.fast-anything', 'skill.clipper-free', 'skill.complete-history', 'skill.engineering-failures', 'skill.entire-history', 'skill.finance-documentary', 'skill.footage-editor', 'skill.heist-dark-history', 'skill.orbit-space', 'skill.sleepy-story', 'skill.floorplan', 'plugin.pm-skills',
+    'skill.superpowers', 'skill.taste', 'skill.extract-taste', 'skill.opengame', 'skill.agent-reach', 'skill.unslop', 'skill.pixelcore', 'skill.animated-documentary', 'skill.pstack', 'skill.astryx', 'skill.be-ambitious', 'skill.stitch-skills', 'skill.video-use', 'skill.stop-slop-ko', 'skill.skillevaluator', 'skill.skillspector', 'skill.rust-anything', 'skill.manim', 'mcp.blender', 'mcp.sculta', 'mcp.autoclip', 'skill.autoclip', 'skill.linkedin-agent', 'skill.design-motion-principles', 'skill.rea-video', 'skill.hypit', 'skill.grim-prompter', 'mcp.cozyclay', 'skill.papercraft', 'skill.blueprint', 'skill.open-code-review', 'skill.inkworks', 'plugin.agency-agents', 'skill.sprite-stacking', 'skill.motionsites', 'skill.security-audit', 'skill.earshot', 'skill.blender-skills', 'skill.animate', 'skill.claude-animation', 'skill.data-story-charts', 'skill.system-diagram-animation', 'skill.fast-anything', 'skill.clipper-free', 'skill.complete-history', 'skill.engineering-failures', 'skill.entire-history', 'skill.finance-documentary', 'skill.footage-editor', 'skill.heist-dark-history', 'skill.orbit-space', 'skill.sleepy-story', 'skill.floorplan', 'plugin.pm-skills', 'plugin.text-to-cad',
   ]) assert.ok(ids.includes(id), id)
   // 전역 판은 같은 항목의 다른 범위로 합쳐졌다.
   for (const id of ['global.ponytail', 'global.superpowers', 'mcp.ai-memory']) assert.ok(!ids.includes(id), id)
   assert.ok(project.every((i) => i.scope === 'project'))
 
   const user = await loadItems({ scope: 'user' })
-  assert.equal(user.length, 88)
+  assert.equal(user.length, 89)
   const uids = user.map((i) => i.id)
   // 파일을 직접 쓰는 항목·저장소 전용 설치기·전역 제거를 추적 못 하는 스킬 묶음은 전역에 없다.
   for (const id of ['skill.gsd', 'skill.gstack', 'skill.superpowers', 'skill.pstack', 'skill.stitch-skills', 'skill.mattpocock-skills', 'skill.strix', 'skill.im-not-ai', 'skill.stop-slop-ko', 'skill.manim', 'skill.linkedin-agent', 'skill.grim-prompter', 'skill.earshot', 'skill.blender-skills', 'config.gitmessage.ko', 'config.gitmessage.en']) {
@@ -180,6 +180,21 @@ test('Ponytail·ai-memory 전역 명령은 상류 안내와 같다', async () =>
   ])
   assert.ok(cmds(pick('plugin.ai-memory')).includes('agy mcp add ai-memory -- ai-memory mcp-bridge --no-session-id'))
   assert.ok(pick('plugin.ponytail').hooks && pick('plugin.ai-memory').hooks, 'Codex /hooks 신뢰 안내가 붙어야 한다')
+})
+
+test('text-to-cad는 상류 latest 브랜치 마켓에서 깔고 cad가 없을 때만 uv로 깐다', async () => {
+  const user = await loadItems({ scope: 'user' })
+  const item = user.find((i) => i.id === 'plugin.text-to-cad')
+  const steps = item.steps('install', { targets: item.supports })
+  const cmds = steps.filter((s) => s.argv).map((s) => s.argv.join(' '))
+  assert.deepEqual(item.supports.sort(), ['antigravity', 'claude', 'codex', 'copilot'])
+  assert.ok(cmds.includes('claude plugin marketplace add earthtojake/text-to-cad#latest --scope user'))
+  assert.ok(cmds.includes('claude plugin install text-to-cad@earthtojake --scope user'))
+  assert.ok(cmds.includes('codex plugin marketplace add earthtojake/text-to-cad@latest'))
+  assert.ok(cmds.includes('codex plugin add text-to-cad@earthtojake'))
+  assert.ok(cmds.includes('copilot plugin marketplace add earthtojake/text-to-cad#latest'))
+  assert.ok(cmds.includes('agy plugin install https://github.com/earthtojake/text-to-cad'))
+  assert.ok(steps.some((s) => /uv tool install cad \(only if cad is not on PATH\)/.test(s.describe ?? '')))
 })
 
 test('unsupported 사유는 구조화 메시지다', async () => {
