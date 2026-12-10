@@ -5,6 +5,18 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## text-to-cad (2026-12-10, 2.36.0)
+
+- **`plugin.text-to-cad`.** `earthtojake/text-to-cad`(MIT). 문장으로 3D 부품·조립품을 build123d 파이썬으로 설계해
+  STEP·STL·3MF·GLB·DXF로 내보내고 가공성 검사·응력 해석·도면·렌더·KiCad 기판·슬라이스·URDF/MJCF를 다루는 스킬
+  9종(훅 없음)입니다. 상류 `latest` 브랜치 마켓으로 Claude Code(저장소·전역)·Codex(전역, `cad` MCP 포함)·
+  Copilot CLI(전역)에, Antigravity(전역)에는 `main`에서 설치합니다. PATH에 `cad`가 없으면 `uv tool install cad`를
+  함께 실행합니다(제거는 플러그인만). PATH 수정·전체 앱 설치·자동 갱신을 켜는 상류 원라이너는 쓰지 않습니다.
+  `cad`는 기본으로 사용 통계를 보내고(`DO_NOT_TRACK=1`), Windows 11은 Smart App Control을 꺼야 합니다.
+- **검증.** `npm test` 775 통과, 두 런처 dry-run, 스크래치 저장소에서 Claude Code 저장소 범위 설치·재실행 멱등·
+  `--list`·제거, 격리된 uv 도구 폴더에서 `cad` 0.11.24 설치.
+- **미검증.** Codex·Copilot·Antigravity 실설치, 전역 범위 설치, `cad`의 첫 모델 빌드(커널 약 620MB), macOS·Linux.
+
 ## Agent Reach (2026-12-09, 2.35.0)
 
 - **`skill.agent-reach`.** `Panniantong/Agent-Reach`(MIT)의 `agent-reach` 스킬. X·Reddit·YouTube(자막)·GitHub·

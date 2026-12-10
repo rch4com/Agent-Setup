@@ -5,6 +5,21 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## text-to-cad (2026-12-10, 2.36.0)
+
+- **`plugin.text-to-cad`.** `earthtojake/text-to-cad` (MIT). Nine skills (no hooks) that design 3D parts and
+  assemblies from a sentence as build123d Python and export STEP, STL, 3MF, GLB or DXF, with manufacturability
+  checks, stress checks, drawings, renders, KiCad boards, slicing and URDF/MJCF. Installed from the upstream
+  `latest` branch marketplace for Claude Code (repo and global), Codex (global, with the `cad` MCP) and Copilot CLI
+  (global), and from `main` for Antigravity (global). When `cad` is not on PATH, `uv tool install cad` runs too
+  (removing deletes only the plugin). The upstream one-line installer, which edits PATH, installs into every
+  agent app and turns on auto-updates, is not used. `cad` sends usage stats by default (`DO_NOT_TRACK=1`), and
+  Windows 11 needs Smart App Control turned off.
+- **Verified.** `npm test` 775 passing, both launcher dry-runs, and in a scratch repository a Claude Code repo-scope
+  install, an idempotent rerun, `--list` and removal; `cad` 0.11.24 installed into an isolated uv tool folder.
+- **Not verified.** Real Codex, Copilot and Antigravity installs, global scope, the first `cad` model build (a
+  kernel of about 620MB), macOS and Linux.
+
 ## Agent Reach (2026-12-09, 2.35.0)
 
 - **`skill.agent-reach`.** The `agent-reach` skill from `Panniantong/Agent-Reach` (MIT) for read-only search
