@@ -5,6 +5,16 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Anatomy (2026-12-10, 2.37.0)
+
+- **`skill.anatomy`.** `wheresryan22/anatomy`(MIT). 기술 개념을 실제 기계로 바꿔 작은 부품이 많은 대화형
+  아이소메트릭 SVG 그림으로 그리는 스킬입니다(WebGL 셰이더·3D 회전·A4 PDF 인쇄 포함, 훅 없음). 저장소 루트
+  스킬이라 예제 8종·PDF를 포함해 약 27MB를 공유 `.agents/skills`에 복사합니다. Node 20.10+와 검사·스크린샷·
+  인쇄용 Chrome·Chromium(`CHROME_PATH`)은 설치하지 않습니다. 커뮤니티 갤러리 게시는 요청할 때만 하고
+  `--submit` 없이는 git·gh 명령만 출력합니다.
+- **검증.** `npm test` 775 통과, 두 런처 dry-run, 스크래치 저장소에서 저장소 범위 설치·재실행 멱등.
+- **미검증.** 전역 범위 설치, 제거, 스킬로 그림 생성과 Chrome 검사, macOS·Linux.
+
 ## text-to-cad (2026-12-10, 2.36.0)
 
 - **`plugin.text-to-cad`.** `earthtojake/text-to-cad`(MIT). 문장으로 3D 부품·조립품을 build123d 파이썬으로 설계해

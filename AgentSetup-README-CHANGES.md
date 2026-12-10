@@ -5,6 +5,18 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Anatomy (2026-12-10, 2.37.0)
+
+- **`skill.anatomy`.** `wheresryan22/anatomy` (MIT). A skill that turns a technical idea into a real machine and
+  draws it as an interactive isometric SVG figure built from many small parts (WebGL shaders, 3D turning and A4
+  PDF printing included; no hooks). The skill is the repository root, so about 27MB, 8 examples and their PDFs
+  included, is copied into the shared `.agents/skills`. Node 20.10+ and the Chrome or Chromium (`CHROME_PATH`)
+  used for checks, screenshots and printing are not installed. Publishing to the community gallery happens only
+  when asked, and without `--submit` it only prints the git and gh commands.
+- **Verified.** `npm test` 775 passing, both launcher dry-runs, and in a scratch repository a repo-scope install
+  and an idempotent rerun.
+- **Not verified.** Global scope, removal, drawing a figure with the skill and its Chrome checks, macOS and Linux.
+
 ## text-to-cad (2026-12-10, 2.36.0)
 
 - **`plugin.text-to-cad`.** `earthtojake/text-to-cad` (MIT). Nine skills (no hooks) that design 3D parts and
