@@ -69,6 +69,7 @@ export default {
   'item.skill.skillevaluator.usage': ['NVIDIA SkillEvaluator로 에이전트 스킬(SKILL.md)을 검증·채점하고 결과를 해석', '› skillevaluator로 이 SKILL.md를 검증해줘', '› skillevaluator용 evals.json 테스트 케이스를 써줘', '› skillevaluator 벤치마크 리포트 결과를 해석해줘'],
   'item.skill.agent-reach.usage': ['X·Reddit·YouTube·Bilibili·小红书 등을 읽기 전용으로 검색·열람', '› agent-reach로 이 YouTube 영상 자막 가져와서 요약해줘', '› agent-reach로 Reddit에서 이 라이브러리 평판 찾아줘', '› agent-reach로 이 小红书 글이랑 댓글 읽어줘'],
   'item.skill.anatomy.usage': ['기술 개념을 실제 기계로 바꾼 대화형 아이소메트릭 SVG 그림을 그린다', '› anatomy로 캐시 키가 바뀌지 않으면 작업을 건너뛰는 원리를 그림으로 그려줘', '› anatomy로 블로그 글에 넣을 로드 밸런서 설명 그림을 만들어줘', '› anatomy로 완성한 그림을 A4 포스터 PDF로 뽑아줘'],
+  'item.skill.vox-director.usage': ['주제 한 줄을 Vox식 종이 콜라주 해설·광고 영상으로 만든다', '› vox-director로 실리콘밸리의 역사를 60초 콜라주 영상으로 만들어줘', '› vox-director로 이 제품 사진을 넣은 15초 세로 광고를 만들어줘', '› vox-director로 이 토킹헤드 영상에 콜라주 B-roll을 입혀줘'],
   'item.skill.rust-anything.usage': ['원본 동작을 기록해 대조하면서 코드를 한 단위씩 Rust로 이식', '› rust-anything으로 이 저장소에서 먼저 Rust로 옮길 부분의 순위를 매겨줘', '› rust-anything으로 python3 app.py의 가장 느린 함수를 이식해 빠르게 만들어줘', '› rust-anything으로 이 CLI 전체를 Rust로 옮길 계획을 세워줘'],
   'item.skill.fast-anything.usage': ['느린 함수만 Rust로 이식하고 실제 호출로 대조', '› fast-anything으로 python app.py에서 가장 느린 함수를 찾아줘', '› fast-anything으로 node app.ts의 느린 함수를 Rust로 이식하고 전후 시간을 재줘', '› fast-anything으로 켠 이식을 꺼서 원래 코드로 되돌려줘'],
   'item.skill.clipper-free.usage': ['게임 방송을 하이라이트 세로 클립으로 자르고 바이럴 점수를 매긴다', '› clipper로 이 방송 VOD에서 제일 웃긴 장면을 클립으로 만들어줘', '› clipper로 이 GTA 플레이 영상을 틱톡용 세로 클립으로 잘라줘', '› clipper로 만든 클립들의 바이럴 점수를 비교해줘'],
