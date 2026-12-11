@@ -5,6 +5,18 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Vox Director (2026-12-11, 2.38.0)
+
+- **`skill.vox-director`.** `alisa0808/vox-director` (MIT). A skill that turns one topic (or a talking-head
+  video, or a single photo of a person or product) into a finished Vox-style paper-collage explainer or ad video
+  with script, collage keyframes, motion, voice-over, music and captions (no hooks). The skill is the repository
+  root, so about 31MB, showcase videos included, is copied into the shared `.agents/skills`. The paid Atlas
+  Cloud API key (`ATLASCLOUD_API_KEY`) its generation uses, ffmpeg and ffprobe, and Python 3 with Pillow (plus
+  numpy for the local keyframe engine and lip-sync check) are not installed.
+- **Verified.** `npm test` 775 passing, both launcher dry-runs, and in a scratch repository a repo-scope install
+  and an idempotent rerun.
+- **Not verified.** Global scope, removal, generating a video with an API key, macOS and Linux.
+
 ## Anatomy (2026-12-10, 2.37.0)
 
 - **`skill.anatomy`.** `wheresryan22/anatomy` (MIT). A skill that turns a technical idea into a real machine and

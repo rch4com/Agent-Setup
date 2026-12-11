@@ -5,6 +5,16 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Vox Director (2026-12-11, 2.38.0)
+
+- **`skill.vox-director`.** `alisa0808/vox-director`(MIT). 주제 한 줄(또는 토킹헤드 영상, 인물·제품 사진 한
+  장)을 대본·콜라주 키프레임·모션·내레이션·음악·자막을 갖춘 Vox식 종이 콜라주 해설·광고 영상으로 만드는
+  스킬입니다(훅 없음). 저장소 루트 스킬이라 쇼케이스 영상을 포함해 약 31MB를 공유 `.agents/skills`에
+  복사합니다. 생성에 쓰는 유료 Atlas Cloud API 키(`ATLASCLOUD_API_KEY`), ffmpeg·ffprobe, Python 3·Pillow
+  (로컬 키프레임 엔진·립싱크 검사는 numpy도)는 설치하지 않습니다.
+- **검증.** `npm test` 775 통과, 두 런처 dry-run, 스크래치 저장소에서 저장소 범위 설치·재실행 멱등.
+- **미검증.** 전역 범위 설치, 제거, API 키를 쓴 영상 생성, macOS·Linux.
+
 ## Anatomy (2026-12-10, 2.37.0)
 
 - **`skill.anatomy`.** `wheresryan22/anatomy`(MIT). 기술 개념을 실제 기계로 바꿔 작은 부품이 많은 대화형
