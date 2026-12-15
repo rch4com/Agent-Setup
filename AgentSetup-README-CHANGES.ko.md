@@ -5,6 +5,29 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## pixelbanana·DemoLab·innerview·TokenEconomizer·sprite-gen (2026-12-15, 2.39.0)
+
+- **`skill.pixelbanana`.** `pkid9212/pixelbanana-skills`(MIT). Gemini(Nano Banana)로 정확한 N×N 픽셀 아트와
+  스프라이트 시트를 만드는 스킬 2종(pixelbanana·pixelbanana-anim). anim이 pixelbanana의 도구를 써서 둘을 함께
+  넣으며 저장소 범위 전용입니다. API 키 대신 Claude in Chrome으로 Gemini 웹을 조작해 Claude Code와 확장 연결이
+  필요하고, Python 3.11+·numpy·pillow·scipy는 설치하지 않습니다. 결과는 스킬 폴더의 `lab/Test/`에 쓰입니다.
+- **`plugin.demolab`.** `google-gemini/demolab`(Apache-2.0). Gemini 팀의 스킬 3종(deep-research·
+  gemini-frontend-design·nano-banana-parallax) 플러그인. Claude Code(저장소·전역)·Codex(전역)는 마켓으로,
+  Antigravity(전역)는 `agy plugin install`로 설치합니다. nano-banana-parallax는 Node 22+·npm 의존성·Chromium과
+  `GEMINI_API_KEY`가 필요하며 설치하지 않습니다.
+- **`skill.innerview`.** `asleworks/innerview`. 작업 전에 목적·전제·취향을 인터뷰로 꺼내는 한국어 스킬. 상류에
+  LICENSE가 없어 설치 때 상류에서 직접 받습니다.
+- **`plugin.tokeneconomizer`.** `microsoft/TokenEconomizer`(MIT). 배운 저장소 사실 주입·안 쓰는 도구 제거·실패
+  루프 감시로 토큰 비용을 줄이는 훅 플러그인. Claude Code(저장소·전역)에 GitHub 마켓으로 설치합니다. Python 3.10+가
+  필요하고, 기본 설정에서 루프 감시가 `claude -p`(haiku)로 모델을 호출해 과금되며, `~/.tokeneconomizer`는 제거
+  후에도 남습니다. Codex·Copilot CLI·Antigravity·OpenCode는 상류 경로를 실측하지 못해 배선하지 않았습니다.
+- **`skill.sprite-gen`.** `aldegad/sprite-gen`(Apache-2.0). 2D 게임 스프라이트·애니메이션 아틀라스·이미지·로고·
+  짧은 영상을 만드는 스킬(약 72MB). 첫 사용 때 스킬 폴더에 `.venv`를 만들고, 생성용 로그인·API 키와 ffmpeg·
+  img2webp·node·rife-ncnn-vulkan은 설치하지 않습니다.
+- **검증.** `npm test` 775 통과, 두 런처 dry-run, 스크래치 저장소에서 다섯 항목 모두 저장소 범위 설치·재실행 멱등·
+  제거. TokenEconomizer는 설치 후 `status` 동작까지 확인.
+- **미검증.** 전역 범위 설치, Codex·Antigravity 실설치(demolab), 각 스킬의 실제 생성, macOS·Linux.
+
 ## Vox Director (2026-12-11, 2.38.0)
 
 - **`skill.vox-director`.** `alisa0808/vox-director`(MIT). 주제 한 줄(또는 토킹헤드 영상, 인물·제품 사진 한

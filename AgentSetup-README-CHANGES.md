@@ -5,6 +5,32 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## pixelbanana, DemoLab, innerview, TokenEconomizer and sprite-gen (2026-12-15, 2.39.0)
+
+- **`skill.pixelbanana`.** `pkid9212/pixelbanana-skills` (MIT). Two skills (pixelbanana, pixelbanana-anim) that
+  make exact N×N pixel art and sprite sheets with Gemini (Nano Banana). pixelbanana-anim uses the pixelbanana tools,
+  so both are installed together, repo scope only. Instead of an API key they drive the Gemini web page through
+  Claude in Chrome, so Claude Code with the extension connected is needed; Python 3.11+ with numpy, pillow and scipy
+  is not installed. Results are written to `lab/Test/` inside the skill folder.
+- **`plugin.demolab`.** `google-gemini/demolab` (Apache-2.0). A plugin with three skills from the Gemini team
+  (deep-research, gemini-frontend-design, nano-banana-parallax). Installed from the marketplace for Claude Code
+  (repo and global) and Codex (global), and with `agy plugin install` for Antigravity (global). nano-banana-parallax
+  needs Node 22+, its npm dependencies, Chromium and `GEMINI_API_KEY`, none of which are installed.
+- **`skill.innerview`.** `asleworks/innerview`. A Korean-language skill that interviews you for purpose,
+  assumptions and taste before work starts. Upstream has no LICENSE, so it is fetched from upstream at install time.
+- **`plugin.tokeneconomizer`.** `microsoft/TokenEconomizer` (MIT). A hook plugin that cuts token costs with learned
+  repository facts, tool pruning and a failure-loop guard. Installed for Claude Code (repo and global) from the GitHub
+  marketplace. It needs Python 3.10+, its loop guard calls a model through `claude -p` (haiku) by default, which is
+  billed, and `~/.tokeneconomizer` stays after removal. Codex, Copilot CLI, Antigravity and OpenCode are not wired
+  because their upstream paths were not verified.
+- **`skill.sprite-gen`.** `aldegad/sprite-gen` (Apache-2.0). A skill for 2D game sprites, animation atlases,
+  images, logos and short clips (about 72MB). It creates a `.venv` in the skill folder on first use; the logins and
+  API keys its generation uses and ffmpeg, img2webp, node and rife-ncnn-vulkan are not installed.
+- **Verified.** `npm test` 775 passing, both launcher dry-runs, and in a scratch repository a repo-scope install,
+  idempotent rerun and removal of all five. TokenEconomizer also ran `status` after install.
+- **Not verified.** Global scope, real Codex and Antigravity installs (demolab), generating with each skill, macOS
+  and Linux.
+
 ## Vox Director (2026-12-11, 2.38.0)
 
 - **`skill.vox-director`.** `alisa0808/vox-director` (MIT). A skill that turns one topic (or a talking-head
