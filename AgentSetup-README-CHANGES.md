@@ -5,7 +5,7 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
-## Item ids show the author (2026-12-18, unreleased)
+## Item ids show the author (2026-12-18, 3.0.0)
 
 - **Renamed ids.** The ids and `lib/items/` file names of 111 upstream items now follow `<category>.<owner>-<name>`
   (for example `skill.open-code-review` → `skill.alibaba-open-code-review`), so a same-named item from another

@@ -5,7 +5,7 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
-## 항목 id에 제작자 표시 (2026-12-18, 미발행)
+## 항목 id에 제작자 표시 (2026-12-18, 3.0.0)
 
 - **id 변경.** 상류 항목 111개의 id와 `lib/items/` 파일명을 `<구분>.<제작자>-<이름>`으로 바꿨습니다(예:
   `skill.open-code-review` → `skill.alibaba-open-code-review`). 이름이 같은 다른 제작자의 항목을 나중에
