@@ -165,7 +165,7 @@ test('assertExclusive는 두 언어판을 함께 고른 --set을 거부한다', 
     () => assertExclusive(all, new Set(['config.gitmessage.en', 'config.gitmessage.ko'])),
     (err) => err.key === 'error.exclusiveItems',
   )
-  assert.doesNotThrow(() => assertExclusive(all, new Set(['config.gitmessage.ko', 'skill.caveman'])))
+  assert.doesNotThrow(() => assertExclusive(all, new Set(['config.gitmessage.ko', 'skill.juliusbrussee-caveman'])))
 })
 
 // 평평한 목록(printPlain·--list)에는 그룹 헤더가 없다 — 무엇을 건드리는

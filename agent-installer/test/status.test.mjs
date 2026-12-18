@@ -52,13 +52,13 @@ test('기록에만 있는 항목과 저장소에만 있는 항목을 갈라 센�
   const items = [
     { id: 'mcp.notion', label: 'Notion', detect: async () => ({ status: 'installed' }) },
     { id: 'mcp.vercel', label: 'Vercel', detect: async () => ({ status: 'absent' }) },
-    { id: 'skill.gsd', label: 'GSD', detect: async () => ({ status: 'installed' }) },
+    { id: 'skill.opengsd-gsd', label: 'GSD', detect: async () => ({ status: 'installed' }) },
   ]
   const report = await collectStatus(root, { items })
 
-  assert.deepEqual(report.items.installed, ['mcp.notion', 'skill.gsd'])
+  assert.deepEqual(report.items.installed, ['mcp.notion', 'skill.opengsd-gsd'])
   assert.deepEqual(report.items.recordOnly, ['mcp.vercel'])
-  assert.deepEqual(report.items.repoOnly, ['skill.gsd'])
+  assert.deepEqual(report.items.repoOnly, ['skill.opengsd-gsd'])
 })
 
 test('감지가 던지면 미설치로 본다 — status가 죽지 않아야 한다', async () => {

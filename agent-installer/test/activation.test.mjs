@@ -7,7 +7,7 @@ import { createT } from '../lib/i18n/index.mjs'
 
 const t = createT('en')
 const pony = bindScope(defineRecipe({
-  id: 'plugin.ponytail', category: 'plugin', label: 'Ponytail', hooks: true, postInstall: 'activation.cli.opencode',
+  id: 'plugin.dietrichgebert-ponytail', category: 'plugin', label: 'Ponytail', hooks: true, postInstall: 'activation.cli.opencode',
   ...marketplacePlugin({ claude: { id: 'p@p' }, codex: { marketplace: 'o/r', id: 'p@p' } }),
   reasons: { opencode: 'x', antigravity: 'x', copilot: 'x', vscode: 'x' },
 }), 'user')

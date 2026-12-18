@@ -18,7 +18,7 @@ test('makeExec는 공백 포함 명령과 인자를 온전히 전달한다', asy
 })
 
 // 회귀: 공백이 없는 셸 메타문자는 감싸지 않아 그대로 셸에 노출됐다.
-// 도달 경로는 skill.gstack의 clone 대상(=저장소 경로)이다 — `D:\R&D\repo`
+// 도달 경로는 skill.garrytan-gstack의 clone 대상(=저장소 경로)이다 — `D:\R&D\repo`
 // 아래에 클론한 저장소에서 명령이 두 개로 쪼개졌다.
 // 두 플랫폼 규칙을 호스트 OS와 무관하게 확인하려고 platform을 명시해 검사한다.
 test('shellQuote: cmd 메타문자를 항상 감싼다 (win32)', () => {

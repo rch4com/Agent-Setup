@@ -32,6 +32,14 @@ Bootstrap logic lives in `agent-installer`; the shell scripts are launchers.
 
 ## Adding catalog items
 
+Name the item file and its `id` `<category>.<owner>-<name>`, where
+`<owner>` is the upstream GitHub owner in lowercase (for example
+`skill.alibaba-open-code-review` for `alibaba/open-code-review`), so a
+same-named item from another author never collides. If `<name>` already
+starts with the owner, do not repeat it (`mcp.notion`,
+`skill.mattpocock-skills`). Items this repository owns (`config.*`) are
+exempt. `test/items.test.mjs` enforces the rule.
+
 Judge an upstream by its files, not by its README or third-party summaries;
 those routinely omit runtime requirements.
 

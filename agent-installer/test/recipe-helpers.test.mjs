@@ -11,7 +11,7 @@ import { marketplacePlugin, mcpServer, skillsAdd, SKILLS_AGENTS, withApp, npmApp
 const lines = (item, action, state = {}) => item.steps(action, state).map((s) => (s.argv ? s.argv.join(' ') : `# ${s.describe}`))
 
 const ponytail = () => defineRecipe({
-  id: 'plugin.ponytail', category: 'plugin', label: 'Ponytail',
+  id: 'plugin.dietrichgebert-ponytail', category: 'plugin', label: 'Ponytail',
   ...marketplacePlugin({
     claude: { marketplace: 'DietrichGebert/ponytail', id: 'ponytail@ponytail' },
     codex: { marketplace: 'DietrichGebert/ponytail', id: 'ponytail@ponytail' },
@@ -90,7 +90,7 @@ test('marketplacePlugin: 마켓플레이스 없는 Claude 공식 플러그인', 
 })
 
 test('mcpServer: stdio·http를 CLI별 문법으로', () => {
-  const stdio = defineRecipe({ id: 'mcp.graft', category: 'mcp', label: 'g', ...mcpServer({ name: 'graft', server: { kind: 'stdio', command: 'npx', args: ['-y', '@nanonets/graft@latest', 'mcp'] } }) })
+  const stdio = defineRecipe({ id: 'mcp.nanonets-graft', category: 'mcp', label: 'g', ...mcpServer({ name: 'graft', server: { kind: 'stdio', command: 'npx', args: ['-y', '@nanonets/graft@latest', 'mcp'] } }) })
   const user = bindScope(stdio, 'user')
   const got = lines(user, 'install', { targets: user.supports })
   assert.equal(got[0], 'claude mcp add -s user graft -- npx -y @nanonets/graft@latest mcp')
@@ -207,7 +207,7 @@ test('OpenCode: MCP·플러그인을 설정 파일에 직접 쓰고 지운다(�
 })
 
 test('skillsAdd: 공유 단계 하나로 네 CLI, 전역은 에이전트 명시', () => {
-  const def = defineRecipe({ id: 'skill.caveman', category: 'skill', label: 'c', ...skillsAdd({ source: 'https://github.com/JuliusBrussee/caveman', skill: 'caveman' }) })
+  const def = defineRecipe({ id: 'skill.juliusbrussee-caveman', category: 'skill', label: 'c', ...skillsAdd({ source: 'https://github.com/JuliusBrussee/caveman', skill: 'caveman' }) })
   const p = bindScope(def, 'project')
   assert.deepEqual(p.supports, ['claude', 'codex', 'opencode', 'antigravity', 'copilot', 'vscode'])
   assert.deepEqual(lines(p, 'install'), [
@@ -252,7 +252,7 @@ test('skillsAdd trackUpstream: 원본이 바뀌면 stale, 다시 고르면 add�
 })
 
 test('skillsAdd: 단일 스킬 제거는 남은 디렉터리와 잠금 항목을 치운다', async () => {
-  const def = defineRecipe({ id: 'skill.taste', category: 'skill', label: 't', ...skillsAdd({ source: 'https://github.com/Leonxlnx/taste-skill', skill: 'design-taste-frontend' }) })
+  const def = defineRecipe({ id: 'skill.leonxlnx-taste', category: 'skill', label: 't', ...skillsAdd({ source: 'https://github.com/Leonxlnx/taste-skill', skill: 'design-taste-frontend' }) })
   const root = mkdtempSync(join(tmpdir(), 'sk1-'))
   // 디렉터리 이름이 스킬 이름과 다르다 — frontmatter로 찾는다.
   mkdirSync(join(root, '.agents', 'skills', 'taste-skill'), { recursive: true })
@@ -353,8 +353,8 @@ test('withApp: CLI별 레시피는 CLI마다 앱 단계를 앞에 붙이고 감�
 })
 
 // graphify 스킬은 상류 설치기가 깐다 — 앱 단계가 맨 앞이어야 graphify 명령이 있다.
-test('skill.graphify: 앱 → 상류 설치기 → Claude 어댑터 순서로 돈다', async () => {
-  const { default: def } = await import('../lib/items/skill.graphify.mjs')
+test('skill.graphify-labs-graphify: 앱 → 상류 설치기 → Claude 어댑터 순서로 돈다', async () => {
+  const { default: def } = await import('../lib/items/skill.graphify-labs-graphify.mjs')
   const steps = bindScope(def, 'project').steps('install', { targets: ['shared'] })
   assert.match(steps[0].describe, /uv tool install graphifyy\[mcp\]/)
   assert.deepEqual(steps[1].argv, ['graphify', 'install', '--project', '--platform', 'agents'])
@@ -363,8 +363,8 @@ test('skill.graphify: 앱 → 상류 설치기 → Claude 어댑터 순서로 �
 })
 
 // MCP만 깔면 graph.json을 만들 /graphify가 없다 — 고를 때 스킬도 함께 고른다.
-test('mcp.graphify: 저장소·전역 모두 skill.graphify를 짝(bundles)으로 싣는다', async () => {
-  const { default: def } = await import('../lib/items/mcp.graphify.mjs')
-  assert.deepEqual(bindScope(def, 'project').bundles, ['skill.graphify'])
-  assert.deepEqual(bindScope(def, 'user').bundles, ['skill.graphify'])
+test('mcp.graphify-labs-graphify: 저장소·전역 모두 skill.graphify-labs-graphify를 짝(bundles)으로 싣는다', async () => {
+  const { default: def } = await import('../lib/items/mcp.graphify-labs-graphify.mjs')
+  assert.deepEqual(bindScope(def, 'project').bundles, ['skill.graphify-labs-graphify'])
+  assert.deepEqual(bindScope(def, 'user').bundles, ['skill.graphify-labs-graphify'])
 })

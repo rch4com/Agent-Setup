@@ -8,7 +8,7 @@ import { parseRootArgs } from '../lib/args.mjs'
 import { createT } from '../lib/i18n/index.mjs'
 
 const ponytail = bindScope(defineRecipe({
-  id: 'plugin.ponytail', category: 'plugin', label: 'Ponytail',
+  id: 'plugin.dietrichgebert-ponytail', category: 'plugin', label: 'Ponytail',
   ...marketplacePlugin({
     claude: { marketplace: 'DietrichGebert/ponytail', id: 'ponytail@ponytail' },
     codex: { marketplace: 'DietrichGebert/ponytail', id: 'ponytail@ponytail' },
@@ -17,9 +17,9 @@ const ponytail = bindScope(defineRecipe({
   }),
   reasons: { antigravity: 'item.unsupported.upstreamNone', vscode: 'item.unsupported.upstreamNone' },
 }), 'user')
-const caveman = bindScope(defineRecipe({ id: 'skill.caveman', category: 'skill', label: 'caveman', ...skillsAdd({ source: 'https://github.com/o/caveman', skill: 'caveman' }) }), 'project')
+const caveman = bindScope(defineRecipe({ id: 'skill.juliusbrussee-caveman', category: 'skill', label: 'caveman', ...skillsAdd({ source: 'https://github.com/o/caveman', skill: 'caveman' }) }), 'project')
 const graft = bindScope(defineRecipe({
-  id: 'mcp.graft', category: 'mcp', label: 'graft',
+  id: 'mcp.nanonets-graft', category: 'mcp', label: 'graft',
   ...mcpServer({ name: 'graft', server: { kind: 'stdio', command: 'npx', args: ['-y', '@nanonets/graft@latest', 'mcp'] } }),
   reasons: {},
 }), 'project')
@@ -33,7 +33,7 @@ test('planRefresh: 깔린 항목만, 갱신 경로가 있는 것만 든다', () 
     { item: ponytail, status: 'absent', result: { present: [], failed: [], stale: [], targets: ['claude'] } },
     installed(graft, ['claude']),
   ])
-  assert.deepEqual(changes.map((c) => c.item.id), ['skill.caveman'])
+  assert.deepEqual(changes.map((c) => c.item.id), ['skill.juliusbrussee-caveman'])
   assert.equal(changes[0].action, 'update')
 })
 

@@ -5,6 +5,18 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Item ids show the author (2026-12-18, unreleased)
+
+- **Renamed ids.** The ids and `lib/items/` file names of 111 upstream items now follow `<category>.<owner>-<name>`
+  (for example `skill.open-code-review` → `skill.alibaba-open-code-review`), so a same-named item from another
+  author can be added later without a collision. `mcp.notion`, `mcp.supabase`, `mcp.vercel`,
+  `plugin.mattpocock-skills` and `skill.mattpocock-skills`, whose names already start with the owner, and
+  `config.gitmessage.*` keep their ids.
+- **Compatibility.** Install state is detected on every run, so installed items are still recognized. Scripts that
+  pass an old id to `--set` must switch to the new id.
+- **Verification.** `npm test` 776 passed. A new test checks that each file name equals its id and starts with the
+  upstream GitHub owner.
+
 ## pixelbanana, DemoLab, innerview, TokenEconomizer and sprite-gen (2026-12-15, 2.39.0)
 
 - **`skill.pixelbanana`.** `pkid9212/pixelbanana-skills` (MIT). Two skills (pixelbanana, pixelbanana-anim) that

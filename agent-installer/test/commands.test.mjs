@@ -8,7 +8,7 @@ import { createT } from '../lib/i18n/index.mjs'
 
 const t = createT('en')
 const ponytail = (scope) => bindScope(defineRecipe({
-  id: 'plugin.ponytail', category: 'plugin', label: 'Ponytail',
+  id: 'plugin.dietrichgebert-ponytail', category: 'plugin', label: 'Ponytail',
   ...marketplacePlugin({
     claude: { marketplace: 'DietrichGebert/ponytail', id: 'ponytail@ponytail' },
     codex: { marketplace: 'DietrichGebert/ponytail', id: 'ponytail@ponytail' },
@@ -20,7 +20,7 @@ const ponytail = (scope) => bindScope(defineRecipe({
     vscode: 'item.unsupported.upstreamNone',
   },
 }), scope)
-const caveman = (scope) => bindScope(defineRecipe({ id: 'skill.caveman', category: 'skill', label: 'caveman', ...skillsAdd({ source: 'o/caveman', skill: 'caveman' }) }), scope)
+const caveman = (scope) => bindScope(defineRecipe({ id: 'skill.juliusbrussee-caveman', category: 'skill', label: 'caveman', ...skillsAdd({ source: 'o/caveman', skill: 'caveman' }) }), scope)
 const fileItem = { id: 'config.gitmessage.ko', category: 'config', label: '.gitmessage.txt (ko)', scope: 'project', detect: async () => ({ status: 'absent' }), install: async () => {}, uninstall: async () => {} }
 
 test('quoteArg: 안전한 인자는 그대로, 나머지는 셸별 인용', () => {
@@ -68,7 +68,7 @@ test('불변식: 실행 모드가 부른 명령 == 출력 모드가 낸 명령',
 // 돌면 엉뚱한 ./setup이 실행된다. gstack은 bash -c 안에서 디렉터리를 옮긴다.
 test('gstack 출력은 디렉터리 이동까지 한 줄에 담는다', async () => {
   const { loadItems } = await import('../lib/catalog.mjs')
-  const gstack = (await loadItems()).find((i) => i.id === 'skill.gstack')
+  const gstack = (await loadItems()).find((i) => i.id === 'skill.garrytan-gstack')
   const text = formatCommands(planCommands([{ item: gstack, action: 'install', state: { present: [], targets: ['claude'] } }]), { t, scope: 'project', platform: 'linux' }).join('\n')
   assert.match(text, /bash -c 'cd \.claude\/skills\/gstack && bash \.\/setup'/)
   assert.doesNotMatch(text, /^bash \.\/setup$/m)

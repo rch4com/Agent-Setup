@@ -11,14 +11,14 @@ function itemRow(item, status = 'installed', extra = {}) {
 }
 
 const PONYTAIL = itemRow({
-  id: 'plugin.ponytail', category: 'plugin', label: 'Ponytail', scope: 'project',
+  id: 'plugin.dietrichgebert-ponytail', category: 'plugin', label: 'Ponytail', scope: 'project',
   supports: ['claude', 'opencode'],
   unsupported: {
     codex: msg('item.unsupported.userOnly'),
     gemini: msg('item.unsupported.userOnly'),
     kilo: msg('item.unsupported.upstreamNone'),
   },
-  note: 'item.plugin.ponytail.note',
+  note: 'item.plugin.dietrichgebert-ponytail.note',
 })
 
 const SUPABASE = itemRow({
@@ -143,7 +143,7 @@ test('상세 패널의 라벨 열은 어느 로케일에서도 잘리지 않는�
 })
 
 test('대상 파일이 있는 항목은 상세 패널이 그 경로를 먼저 보인다', () => {
-  const row = { kind: 'item', status: 'absent', statusDetail: null, item: { id: 'config.x', category: 'config', label: 'X', scope: 'project', target: '.gitmessage.txt', note: 'item.skill.caveman.note', unsupported: {} } }
+  const row = { kind: 'item', status: 'absent', statusDetail: null, item: { id: 'config.x', category: 'config', label: 'X', scope: 'project', target: '.gitmessage.txt', note: 'item.skill.juliusbrussee-caveman.note', unsupported: {} } }
   const lines = detailLines(row, { width: 90, height: 12, t: createT('ko') })
   assert.ok(lines[1].includes('.gitmessage.txt'), `대상 파일 줄이 note보다 앞이 아니다: ${lines[1]}`)
 })

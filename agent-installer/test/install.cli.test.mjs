@@ -99,7 +99,7 @@ test('--list 출력의 플러그인 행은 scopedLabel 범위 접미사를 단�
   const r = runInstaller(root, ['--list'], { env: KO })
 
   assert.equal(r.status, 0, r.stderr)
-  assert.match(r.stdout, /plugin\.ponytail — Ponytail \(저장소\)/)
+  assert.match(r.stdout, /plugin\.dietrichgebert-ponytail — Ponytail \(저장소\)/)
 })
 
 test('design --list는 제공자별로 묶어 낸다', () => {
@@ -261,7 +261,7 @@ test('--print는 명령만 출력하고 아무것도 실행하지 않는다', ()
     'codex plugin list --json': { out: '{"installed":[]}' },
     'claude plugin list --json': { out: '[]' },
   })
-  const r = runInstaller(root, ['--global', '--print', '--set', 'plugin.ponytail'], { env: at(root, fake) })
+  const r = runInstaller(root, ['--global', '--print', '--set', 'plugin.dietrichgebert-ponytail'], { env: at(root, fake) })
   assert.equal(r.status, 0, r.stderr)
   assert.match(r.stdout, /# Codex — user-global\ncodex plugin marketplace add DietrichGebert\/ponytail\ncodex plugin marketplace upgrade ponytail\ncodex plugin add ponytail@ponytail/)
   assert.match(r.stdout, /hooks \(Ponytail\): in codex type \/hooks/)
@@ -274,26 +274,26 @@ test('--global --set은 목록 밖 전역 항목을 지우지 않는다', () => 
   const root = makeTempRepo()
   const list = JSON.stringify([{ id: 'ecc@ecc', scope: 'user', enabled: true }])
   const fake = makeFakeClis(['claude'], { 'claude plugin list --json': { out: list } })
-  const r = runInstaller(root, ['--global', '--set', 'plugin.ponytail'], { env: at(root, fake) })
+  const r = runInstaller(root, ['--global', '--set', 'plugin.dietrichgebert-ponytail'], { env: at(root, fake) })
   assert.equal(r.status, 0, r.stderr)
   assert.ok(!fake.calls().some((c) => c.includes('uninstall ecc@ecc')), fake.calls().join('\n'))
   assert.ok(fake.calls().includes('claude plugin install ponytail@ponytail --scope user'))
-  assert.match(r.stdout, /plugin\.ecc is a user-global item/)
+  assert.match(r.stdout, /plugin\.affaan-m-ecc is a user-global item/)
 })
 
 test('--global --list는 전역 범위 항목과 범위 접미사를 낸다', () => {
   const root = makeTempRepo()
   const r = runInstaller(root, ['--global', '--list'], { env: KO })
   assert.equal(r.status, 0, r.stderr)
-  assert.match(r.stdout, /plugin\.superpowers — superpowers \(전역\)/)
-  assert.doesNotMatch(r.stdout, /skill\.gsd/, '저장소 전용 항목은 전역 목록에 없다')
+  assert.match(r.stdout, /plugin\.obra-superpowers — superpowers \(전역\)/)
+  assert.doesNotMatch(r.stdout, /skill\.opengsd-gsd/, '저장소 전용 항목은 전역 목록에 없다')
 })
 
 // 감지가 실패해 실행할 명령이 없으면 ✖와 종료 코드 1이다 — 무동작을 성공으로 보고하지 않는다.
 test('감지 실패로 아무것도 못 한 --set은 실패로 끝난다', () => {
   const root = makeTempRepo()
   const fake = makeFakeClis(['npx'], { 'npx -y skills@latest list -g --json': { out: 'offline', code: 1 } })
-  const r = runInstaller(root, ['--global', '--set', 'skill.caveman'], { env: at(root, fake) })
+  const r = runInstaller(root, ['--global', '--set', 'skill.juliusbrussee-caveman'], { env: at(root, fake) })
   assert.equal(r.status, 1, r.stdout)
   assert.match(r.stdout, /✖ Install caveman — could not read install state/)
   assert.ok(!fake.calls().some((c) => c.includes(' add ')), '설치 명령을 부르면 안 된다')

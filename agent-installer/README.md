@@ -30,7 +30,7 @@ npx @rch4com/agent-setup
 npx @rch4com/agent-setup --global
 
 # Print the CLI commands instead of running them (--dry-run is an alias)
-npx @rch4com/agent-setup --print --set plugin.ponytail
+npx @rch4com/agent-setup --print --set plugin.dietrichgebert-ponytail
 ```
 
 The package name is scoped, but the installed command is just `agent-setup` —
@@ -143,7 +143,7 @@ npx @rch4com/agent-setup
 npx @rch4com/agent-setup --global
 
 # 실행하지 않고 CLI 명령만 출력한다 (--dry-run과 같음)
-npx @rch4com/agent-setup --print --set plugin.ponytail
+npx @rch4com/agent-setup --print --set plugin.dietrichgebert-ponytail
 ```
 
 패키지 이름에는 스코프가 붙지만 설치 후 실행 명령은 `agent-setup`입니다 —

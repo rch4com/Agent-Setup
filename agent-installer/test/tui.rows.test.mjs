@@ -46,8 +46,8 @@ test('섹션은 표시 문자열이 아니라 id다', () => {
 test('항목 행은 성격 그룹을 달고 GROUP_ORDER 순으로 붙는다', () => {
   const states = [
     { item: { id: 'mcp.notion', category: 'mcp', label: 'Notion', scope: 'project', group: '__service', supports: [], unsupported: {} }, status: 'absent' },
-    { item: { id: 'mcp.headroom', category: 'mcp', label: 'Headroom', scope: 'project', group: '__token', supports: [], unsupported: {} }, status: 'absent' },
-    { item: { id: 'mcp.graphify', category: 'mcp', label: 'Graphify', scope: 'project', group: '__context', supports: [], unsupported: {} }, status: 'absent' },
+    { item: { id: 'mcp.headroomlabs-ai-headroom', category: 'mcp', label: 'Headroom', scope: 'project', group: '__token', supports: [], unsupported: {} }, status: 'absent' },
+    { item: { id: 'mcp.graphify-labs-graphify', category: 'mcp', label: 'Graphify', scope: 'project', group: '__context', supports: [], unsupported: {} }, status: 'absent' },
     { item: { id: 'mcp.supabase', category: 'mcp', label: 'Supabase', scope: 'project', group: '__service', supports: [], unsupported: {} }, status: 'absent' },
   ]
   const rows = buildRows({ agentStates: states })
@@ -476,7 +476,7 @@ test('plugin 행 짧은 힌트는 커버리지 수 대신 CLI 이름을 나열�
 // ── 사유 그룹 분리와 짧은 힌트 ────────────────────────────────────
 
 const PONYTAIL = {
-  id: 'plugin.ponytail', category: 'plugin', label: 'Ponytail', scope: 'project',
+  id: 'plugin.dietrichgebert-ponytail', category: 'plugin', label: 'Ponytail', scope: 'project',
   supports: ['claude', 'opencode'],
   unsupported: {
     codex: msg('item.unsupported.userOnly'),
@@ -520,7 +520,7 @@ test('긴 힌트는 그대로 남아 검색과 비대화형 목록이 쓴다', (
 
 test('항목 행은 짧은 힌트와 긴 힌트를 함께 들고 긴 쪽으로 검색된다', () => {
   const rows = buildRows({ agentStates: [{ item: PONYTAIL, status: 'installed' }] })
-  const row = rows.find((r) => r.id === 'plugin.ponytail')
+  const row = rows.find((r) => r.id === 'plugin.dietrichgebert-ponytail')
   assert.notEqual(row.hint, row.fullHint)
   // 짧은 힌트에 없는 사유 문장으로도 찾힌다.
   assert.ok(row.searchText.includes('user-globally'))
@@ -537,7 +537,7 @@ test('agentShortHint: 지원 CLI가 넷 이하면 이름을, 많으면 수를 �
   assert.equal(agentShortHint(few, { status: 'absent' }, t), 'claude')
   const four = { id: 'plugin.g', category: 'plugin', label: 'G', supports: ['codex', 'gemini', 'opencode', 'copilot'] }
   assert.equal(agentShortHint(four, { status: 'installed' }, t), '설치됨 · codex·gemini·opencode·copilot')
-  const many = { id: 'skill.gsd', category: 'skill', label: 'GSD', supports: ['claude', 'codex', 'opencode', 'copilot', 'kilo'] }
+  const many = { id: 'skill.opengsd-gsd', category: 'skill', label: 'GSD', supports: ['claude', 'codex', 'opencode', 'copilot', 'kilo'] }
   assert.equal(agentShortHint(many, { status: 'absent' }, t), `CLI 5/${CLI_IDS.length}`)
 })
 

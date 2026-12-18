@@ -145,7 +145,7 @@ test('액션 행은 토글되지 않는다 — 제거 개념이 없는 작업이
   assert.equal(toggle(s).selected.size, 0)
 })
 
-// mcp.graphify를 켜면 skill.graphify도 켜진다. 끄는 건 따로 — 짝을 남기고 싶을 수 있다.
+// mcp.graphify-labs-graphify를 켜면 skill.graphify-labs-graphify도 켜진다. 끄는 건 따로 — 짝을 남기고 싶을 수 있다.
 test('토글: 켤 때 짝 항목(bundles)을 함께 켜고, 끌 때는 짝을 두고 간다', () => {
   const rows = [{ ...item('mcp.g', 'mcp', 'G MCP'), bundles: ['skill.g', 'skill.missing'] }, item('skill.g', 'skill', 'G')]
   let s = createState(rows)

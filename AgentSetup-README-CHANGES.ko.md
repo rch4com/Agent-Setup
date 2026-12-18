@@ -5,6 +5,16 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## 항목 id에 제작자 표시 (2026-12-18, 미발행)
+
+- **id 변경.** 상류 항목 111개의 id와 `lib/items/` 파일명을 `<구분>.<제작자>-<이름>`으로 바꿨습니다(예:
+  `skill.open-code-review` → `skill.alibaba-open-code-review`). 이름이 같은 다른 제작자의 항목을 나중에
+  추가해도 겹치지 않게 하려는 것입니다. 이름이 이미 제작자로 시작하는 `mcp.notion`·`mcp.supabase`·`mcp.vercel`·
+  `plugin.mattpocock-skills`·`skill.mattpocock-skills`와 `config.gitmessage.*`는 그대로입니다.
+- **호환성.** 설치 상태는 매번 탐지하므로 이미 설치된 항목은 그대로 인식됩니다. 다만 `--set`에 옛 id를 쓰던
+  스크립트는 새 id로 바꿔야 합니다.
+- **검증.** `npm test` 776 통과. 파일명 = id이고 상류 GitHub 소유자로 시작하는지 확인하는 테스트를 추가했습니다.
+
 ## pixelbanana·DemoLab·innerview·TokenEconomizer·sprite-gen (2026-12-15, 2.39.0)
 
 - **`skill.pixelbanana`.** `pkid9212/pixelbanana-skills`(MIT). Gemini(Nano Banana)로 정확한 N×N 픽셀 아트와
