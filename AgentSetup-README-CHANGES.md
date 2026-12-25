@@ -5,6 +5,26 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Product, design and security principles (2026-12-26, 3.1.0)
+
+- **Nine project documents.** The bootstrap also creates `docs/product.md`, `docs/design.md` and
+  `docs/security.md`, which keep the product, design and security principles next to the code so that agents do not
+  have to guess. Like the other documents they are drafts with `Status: draft` and an Interview guide, in English and
+  Korean.
+- **`AGENTS.md` guidance.** A "Product, design, and security principles" section says which document to read before
+  which kind of change, and what to do when a request conflicts with a principle. The `docs/review.md` checklist and
+  the `README.md` link list mention the documents too.
+- **Existing repositories.** The next `bootstrap` or `update` adds the three documents and the new `AGENTS.md`
+  section. Because there are drafts again, a "Document interview" section deleted after the interview comes back. A
+  hand-written `docs/design.md` (or the other two) keeps its content and gets only the missing sections; to prevent
+  that, add `> Status: ready` under its title first.
+- **`mcp.ahujasid-blender` note corrected.** The upstream license is now given as GPL-3.0 (since 2.4.0), and the note
+  adds the step of enabling the addon in Blender under Preferences → Add-ons.
+- **Verified.** `npm test` 777 passing, both launcher dry-runs, and both launchers run twice in scratch repositories
+  with an idempotent second run.
+- **Not verified.** Whether agents read the documents and interview as the new section says, and the launchers on
+  macOS and Linux.
+
 ## Item ids show the author (2026-12-18, 3.0.0)
 
 - **Renamed ids.** The ids and `lib/items/` file names of 111 upstream items now follow `<category>.<owner>-<name>`
