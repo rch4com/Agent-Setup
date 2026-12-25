@@ -112,7 +112,7 @@ test('dry-run은 사용자 파일을 바꾸지 않고, update도 같은 규칙�
 test('새로 만든 문서는 재실행해도 절이 늘지 않는다', () => {
   const root = makeTempRepo()
   runBootstrap(root, { t: KO, log() {} })
-  const files = ['README.md', 'docs/intent.md', 'docs/spec.md', 'docs/architecture.md', 'docs/plan.md', 'docs/review.md']
+  const files = ['README.md', 'docs/intent.md', 'docs/product.md', 'docs/spec.md', 'docs/design.md', 'docs/architecture.md', 'docs/security.md', 'docs/plan.md', 'docs/review.md']
   const before = files.map((f) => read(root, f))
   runBootstrap(root, { t: KO, log() {} })
   runBootstrap(root, { t: EN, log() {} })

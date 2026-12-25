@@ -33,7 +33,7 @@ export function manifestFor(locale = 'en') {
     { path: '.claude/settings.json', template: CLAUDE_SETTINGS },
     { path: '.codex/config.toml', template: CODEX_CONFIG },
     { path: 'opencode.jsonc', template: OPENCODE_CONFIG },
-    // 프로젝트 문서 여섯 개. 이미 있는 파일(대개 README.md)은 내용을 보지 않고 보존한다.
+    // 프로젝트 문서 아홉 개. 이미 있는 파일(대개 README.md)은 내용을 보지 않고 보존한다.
     ...projectDocFiles(locale),
   ],
 

@@ -40,10 +40,27 @@ Rules:
 - If \`docs/plan.md\` names an issue tracker, tasks live in the tracker. The plan
   keeps only the goal, milestones (each linking its issues), and risks.
 
+## Product, design, and security principles
+
+These project documents hold the principles behind everyday choices, so that you
+follow them instead of guessing. The rules under "Project documents" apply.
+
+| File | Read it before |
+|---|---|
+| \`docs/product.md\` | adding, changing, or removing something users notice |
+| \`docs/design.md\` | changing a screen, a component, command-line output, or user-facing text |
+| \`docs/security.md\` | touching outside input, authentication, permissions, secrets, personal data, or dependencies |
+
+- If a request conflicts with a principle, name the principle and ask before
+  going on.
+- If no principle covers a choice, say what you chose and why, and propose a
+  principle when the choice is likely to come up again. Add it only after the
+  user confirms.
+
 ## Document interview
 
-This section applies only while a project document is a draft. When no document
-above has \`Status: draft\` or a \`<TBD: …>\` placeholder left, delete this whole
+This section applies only while a project document is a draft. When no project
+document has \`Status: draft\` or a \`<TBD: …>\` placeholder left, delete this whole
 section from AGENTS.md; the bootstrap does not add it back once every document
 is complete.
 
@@ -52,9 +69,10 @@ is complete.
   what the user confirmed. Never invent facts; leave \`<TBD: question>\` for
   anything still unknown. When every placeholder is resolved, delete the
   Interview guide and set \`Status: ready\`.
-- Fill in this order: intent, spec, architecture, plan. \`docs/review.md\` any
-  time; \`README.md\` last. If the code already exists, read it first and ask
-  the user to confirm what you found instead of asking from scratch.
+- Fill in this order: intent, product, spec, design, architecture, security,
+  plan. \`docs/review.md\` any time; \`README.md\` last. If the code already
+  exists, read it first and ask the user to confirm what you found instead of
+  asking from scratch.
 
 ## Required workflow
 
@@ -217,9 +235,24 @@ export const AGENTS_TEMPLATE_KO = `# 저장소 지침
 - \`docs/plan.md\`가 이슈 트래커를 밝히면 작업은 트래커에 둡니다. 계획에는 목표,
   마일스톤(각각 이슈 링크), 위험만 남깁니다.
 
+## 제품·디자인·보안 원칙
+
+이 프로젝트 문서들은 일상적인 선택의 바탕이 되는 원칙을 담습니다. 짐작하지 말고 이 원칙을
+따릅니다. "프로젝트 문서" 절의 규칙이 그대로 적용됩니다.
+
+| 파일 | 읽어야 하는 때 |
+|---|---|
+| \`docs/product.md\` | 사용자가 알아차릴 것을 추가하거나 바꾸거나 없애기 전 |
+| \`docs/design.md\` | 화면, 컴포넌트, 명령줄 출력, 사용자에게 보이는 문구를 바꾸기 전 |
+| \`docs/security.md\` | 외부 입력, 인증, 권한, 비밀 값, 개인정보, 의존성을 건드리기 전 |
+
+- 요청이 원칙과 충돌하면 어느 원칙인지 말하고, 진행하기 전에 묻습니다.
+- 맞는 원칙이 없는 선택이면 무엇을 왜 골랐는지 말하고, 되풀이될 선택이면 원칙을
+  제안합니다. 사용자가 확인한 뒤에만 문서에 더합니다.
+
 ## 문서 인터뷰
 
-이 절은 프로젝트 문서가 초안인 동안만 적용됩니다. 위 문서 중 \`Status: draft\`이거나
+이 절은 프로젝트 문서가 초안인 동안만 적용됩니다. 프로젝트 문서 중 \`Status: draft\`이거나
 \`<TBD: …>\` 자리표시자가 남은 것이 없으면 AGENTS.md에서 이 절 전체를 지웁니다.
 모든 문서가 완성된 뒤에는 부트스트랩이 이 절을 다시 넣지 않습니다.
 
@@ -227,9 +260,9 @@ export const AGENTS_TEMPLATE_KO = `# 저장소 지침
   답을 함께 제시하고, 앞선 답을 이어받고, 사용자가 확인한 내용만 적습니다. 사실을
   지어내지 않습니다. 모르는 것은 \`<TBD: 질문>\`으로 남깁니다. 자리표시자를 모두
   채우면 인터뷰 가이드를 지우고 \`Status: ready\`로 바꿉니다.
-- 채우는 순서: intent, spec, architecture, plan. \`docs/review.md\`는 언제든,
-  \`README.md\`는 마지막. 코드가 이미 있으면 처음부터 묻지 말고 먼저 읽은 뒤 찾은
-  내용을 사용자에게 확인받습니다.
+- 채우는 순서: intent, product, spec, design, architecture, security, plan.
+  \`docs/review.md\`는 언제든, \`README.md\`는 마지막. 코드가 이미 있으면 처음부터
+  묻지 말고 먼저 읽은 뒤 찾은 내용을 사용자에게 확인받습니다.
 
 ## 필수 작업 흐름
 

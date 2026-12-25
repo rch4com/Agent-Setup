@@ -40,22 +40,31 @@ repository/
 │  └─ config.toml
 ├─ docs/
 │  ├─ intent.md        # 왜, 누구를 위해, 성공의 의미
+│  ├─ product.md       # 제품 원칙: 선택하는 기준
 │  ├─ spec.md          # 해야 하는 일과 완료 기준
+│  ├─ design.md        # 디자인 원칙: 보이고 움직이는 방식
 │  ├─ architecture.md  # 어떻게 만들었는지와 결정
+│  ├─ security.md      # 보안 원칙: 지킬 것과 규칙
 │  ├─ plan.md          # 마일스톤과 작업
 │  └─ review.md        # 변경을 확인하는 방법
 └─ .agent-kit/
    └─ README.md
 ```
 
-프로젝트 문서 여섯 개(`README.md`, `docs/intent.md`·`spec.md`·`architecture.md`·`plan.md`·
-`review.md`)는 설치기 언어(영어 또는 한국어)로 쓰인, 레이아웃만 있는 초안입니다. 각 문서는
+프로젝트 문서 아홉 개(`README.md`, `docs/intent.md`·`product.md`·`spec.md`·`design.md`·
+`architecture.md`·`security.md`·`plan.md`·`review.md`)는 설치기 언어(영어 또는 한국어)로 쓰인, 레이아웃만 있는 초안입니다. 각 문서는
 `Status: draft`, `<TBD: …>` 자리표시자, 끝의 **인터뷰 가이드**로 시작합니다. `AGENTS.md`의
 "프로젝트 문서" 절은 작업이 초안 문서에 달려 있으면 에이전트가 한 번에 질문 하나씩 인터뷰해
 사용자가 확인한 내용만 채우도록 안내합니다. 언어는 첫 부트스트랩 때(화면 언어) 정해져
 `.agent-kit/agent-setup.json`의 `lang`에 남고, 이후 실행과 다른 OS 언어를 쓰는 팀원도 그 값을
 따르므로 손대지 않은 문서가 `update`로 번역되는 일은 없습니다. `lang`이 없는 기록(옛 저장소)은
 영어입니다.
+
+`product.md`·`design.md`·`security.md`는 제품·디자인·보안 원칙을 코드 옆에 두어 에이전트가
+짐작하지 않고 팀의 방식대로 일하게 합니다. `AGENTS.md`의 "제품·디자인·보안 원칙" 절이 어떤 변경
+전에 어느 문서를 읽을지 알려 줍니다. `docs/design.md`는 원칙이고, 선택 항목 설치기의 DESIGN.MD
+탭이 받는 `design-md/`의 파일은 색·글자 같은 값이라 서로 덮어쓰지 않습니다. 이미 루트나 `.github/`에
+`SECURITY.md`가 있으면 내용을 옮기지 말고 `docs/security.md`에서 링크하세요.
 
 ## 도구별 연결 방식
 
@@ -187,7 +196,7 @@ npx @rch4com/agent-setup@latest status             # 의도 / 실제 / 버전 �
 오래됨`으로 알립니다 — 사유는 상류를 실측한 날의 사실이라, 오래되면 화면에
 낡은 채 남기 때문입니다.
 
-`status`는 프로젝트 문서 여섯 개 가운데 초안(없거나 `Status: draft`·`<TBD: …>`가 남은 것)의 수와
+`status`는 프로젝트 문서 아홉 개 가운데 초안(없거나 `Status: draft`·`<TBD: …>`가 남은 것)의 수와
 경로도 알립니다. 알리기만 하며 CI나 다른 파일은 건드리지 않습니다.
 
 ### 이미 쓰던 저장소 끌어오기
@@ -359,13 +368,16 @@ CLAUDE.md
 opencode.jsonc
 ```
 
-프로젝트 문서 여섯 개도 덮어쓰지 않고 유지하지만, 통째로 건너뛰지 않고 아래 내용 확인을 거칩니다.
+프로젝트 문서 아홉 개도 덮어쓰지 않고 유지하지만, 통째로 건너뛰지 않고 아래 내용 확인을 거칩니다.
 
 ```text
 README.md
 docs/intent.md
+docs/product.md
 docs/spec.md
+docs/design.md
 docs/architecture.md
+docs/security.md
 docs/plan.md
 docs/review.md
 ```
@@ -376,7 +388,7 @@ docs/review.md
 
 - `AGENTS.md` — 템플릿의 `## ` 절마다(영어·한국어 어느 제목이든 있으면 있는 것으로 보므로 영어 파일에 같은 절이 한국어로 또 붙지 않습니다). `.gitmessage.txt`가 있으면
   그것을 따르라는 지침도 넣습니다(파일이 이미 `.gitmessage.txt`를 언급하면 생략).
-- 프로젝트 문서 여섯 개(`README.md`, `docs/*.md`) — 템플릿의 `##` 절 가운데 파일에 없는 것을
+- 프로젝트 문서 아홉 개(`README.md`, `docs/*.md`) — 템플릿의 `##` 절 가운데 파일에 없는 것을
   설치기 언어로 끝에 덧붙입니다. 영어·한국어 어느 쪽이든 같은 이름의 제목이 있거나, 제목 단계가
   달라도(`#`~`######`), 흔한 동의어(`README.md`는 Installation·Getting started·Examples·Structure·
   Docs·Contribute·Licence 등)가 있으면 그 절이 있는 것으로 보므로, 직접 쓴 README에 같은 내용이
@@ -385,7 +397,7 @@ docs/review.md
   지운 절이 되살아나지 않습니다 — 직접 쓴 문서가 완성되면 제목 아래에 `> Status: ready`를
   적으면 부트스트랩이 더는 덧붙이지 않습니다. `Status: stable` 같은 줄은 표지로 보지 않습니다.
 - `AGENTS.md`의 "문서 인터뷰" 절 — 인터뷰 규칙은 문서가 초안인 동안만 필요합니다. 초안이 하나도 남지
-  않으면 에이전트가 이 절을 지우고(절 안에 그렇게 적혀 있습니다), 여섯 문서가 모두 있고 초안이 없는
+  않으면 에이전트가 이 절을 지우고(절 안에 그렇게 적혀 있습니다), 아홉 문서가 모두 있고 초안이 없는
   저장소에서는 부트스트랩·`update`가 지운 절을 다시 넣지 않습니다. 별도 스킬은 만들지 않습니다.
 - `docs/plan.md`는 이슈 트래커를 묻습니다. 트래커를 쓰면 작업의 기준은 트래커이고 계획에는 목표·마일스톤
   (이슈 링크)·위험만 둡니다.

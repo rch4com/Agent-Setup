@@ -152,8 +152,8 @@ test('bootstrap이 설치 기록을 남긴다', () => {
   assert.equal(record.lang, 'ko', '첫 부트스트랩은 문서 언어를 남긴다')
   // 갓 만든 파일은 정의상 템플릿과 같으므로 전부 채택된다.
   const values = Object.values(record.managed)
-  // 파일 13개(프로젝트 문서 6개 포함) + CLAUDE.md 블록 1개
-  assert.equal(values.length, 14, `관리 항목이 ${values.length}개다`)
+  // 파일 16개(프로젝트 문서 9개 포함) + CLAUDE.md 블록 1개
+  assert.equal(values.length, 17, `관리 항목이 ${values.length}개다`)
   assert.equal(values.filter((v) => v === null).length, 0, '갓 만든 파일이 미채택으로 잡혔다')
 })
 

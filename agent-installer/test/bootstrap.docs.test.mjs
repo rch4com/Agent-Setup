@@ -18,12 +18,12 @@ const DOC_KEYS = Object.keys(PROJECT_DOC_PATHS)
 const read = (root, rel) => readFileSync(join(root, rel), 'utf8')
 const guideHeading = { en: '## Interview guide', ko: '## 인터뷰 가이드' }
 
-test('두 언어 모두 프로젝트 문서 여섯 개를 만든다', () => {
+test('두 언어 모두 프로젝트 문서 아홉 개를 만든다', () => {
   for (const [locale, t] of [['en', EN], ['ko', KO]]) {
     const root = makeTempRepo()
     const { failed } = runBootstrap(root, { t, log() {} })
     assert.deepEqual(failed, [])
-    assert.deepEqual(DOC_KEYS.sort(), ['architecture', 'intent', 'plan', 'readme', 'review', 'spec'])
+    assert.deepEqual(DOC_KEYS.sort(), ['architecture', 'design', 'intent', 'plan', 'product', 'readme', 'review', 'security', 'spec'])
     for (const key of DOC_KEYS) {
       const rel = PROJECT_DOC_PATHS[key]
       assert.ok(existsSync(join(root, rel)), `${locale}: ${rel}`)
@@ -62,8 +62,8 @@ test('문서 템플릿에 CRLF·BOM이 없고 서로의 파일을 가리킨다',
       assert.ok(!text.includes('\r'), `${locale}/${key}: CRLF`)
       assert.ok(!text.startsWith('﻿'), `${locale}/${key}: BOM`)
     }
-    // README가 다섯 문서와 AGENTS.md로 링크하고, 지침이 여섯 문서 경로를 모두 안내한다.
-    for (const rel of ['docs/intent.md', 'docs/spec.md', 'docs/architecture.md', 'docs/plan.md', 'docs/review.md', 'AGENTS.md']) {
+    // README가 나머지 문서와 AGENTS.md로 링크하고, 지침이 아홉 문서 경로를 모두 안내한다.
+    for (const rel of [...Object.values(PROJECT_DOC_PATHS).filter((p) => p !== 'README.md'), 'AGENTS.md']) {
       assert.ok(PROJECT_DOCS[locale].readme.includes(`](${rel})`), `${locale}: README → ${rel}`)
     }
     const agents = locale === 'ko' ? AGENTS_TEMPLATE_KO : AGENTS_TEMPLATE
@@ -90,6 +90,34 @@ test('영어로 만든 AGENTS.md에 새 절만 영어로 덧붙는다 — 옛 �
   assert.equal(text.match(/^## Project documents$/gm).length, 1)
   runBootstrap(root, { t: EN, log() {} })
   assert.equal(read(root, 'AGENTS.md'), text, '재실행은 바꾸지 않는다')
+})
+
+test('여섯 문서를 끝낸 옛 저장소는 고친 AGENTS.md를 지킨 채 원칙 문서와 안내 절을 받는다', async () => {
+  for (const run of [
+    (root) => runBootstrap(root, { t: EN, log() {} }),
+    (root) => runUpdate(root, { t: EN, log() {} }),
+  ]) {
+    const root = makeTempRepo()
+    runBootstrap(root, { t: EN, log() {} })
+    const added = ['docs/product.md', 'docs/design.md', 'docs/security.md']
+    for (const rel of Object.values(PROJECT_DOC_PATHS)) {
+      if (added.includes(rel)) rmSync(join(root, rel))
+      else writeFileSync(join(root, rel), '# Done\n\n> Status: ready\n')
+    }
+    // 옛 버전의 AGENTS.md: 원칙 절이 없고, 인터뷰를 마쳐 인터뷰 절도 지웠고, 팀 규칙이 있다.
+    const old = `${AGENTS_TEMPLATE.replace(/## Product, design[\s\S]*?(?=## Required workflow)/, '')}\n## Team rules\n\nours\n`
+    writeFileSync(join(root, 'AGENTS.md'), old)
+
+    await run(root)
+    const text = read(root, 'AGENTS.md')
+    assert.ok(text.startsWith(old.trimEnd()), '팀이 쓴 내용은 그대로')
+    assert.equal(text.match(/^## Product, design, and security principles$/gm)?.length, 1)
+    for (const rel of added) assert.match(read(root, rel), /^> Status: draft/m, rel)
+    assert.equal(read(root, 'docs/intent.md'), '# Done\n\n> Status: ready\n', '끝낸 문서는 그대로')
+
+    await run(root)
+    assert.equal(read(root, 'AGENTS.md'), text, '재실행은 바꾸지 않는다')
+  }
 })
 
 test('문서 언어는 저장소가 정한다 — 다른 언어로 update해도 번역으로 바뀌지 않는다', async () => {

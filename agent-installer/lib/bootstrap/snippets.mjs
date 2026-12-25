@@ -54,7 +54,7 @@ export const OWN_DOC_MARK = /^>?\s*Status:\s*(?:draft|ready)\b/mi
 const DRAFT_MARK = /^>?\s*Status:\s*draft\b/mi
 const TBD_MARK = /<TBD: /
 
-// 프로젝트 문서 여섯 개의 상태: missing(없음) · draft(초안 표지나 <TBD: …>가 남음) · ready.
+// 프로젝트 문서 아홉 개의 상태: missing(없음) · draft(초안 표지나 <TBD: …>가 남음) · ready.
 // status가 초안 수를 알리고, 인터뷰 절이 아직 필요한지 판정하는 근거가 같다.
 export function projectDocStates(root) {
   return Object.values(PROJECT_DOC_PATHS).map((path) => {
@@ -68,12 +68,12 @@ export function projectDocStates(root) {
   })
 }
 
-// 인터뷰가 끝났다 — 여섯 문서가 모두 있고 초안이 없다. 이때 AGENTS.md의 "Document interview"
+// 인터뷰가 끝났다 — 아홉 문서가 모두 있고 초안이 없다. 이때 AGENTS.md의 "Document interview"
 // 절은 할 일을 마쳤으니 에이전트가 지운다. 지운 절을 부트스트랩이 되살리지 않게 한다.
 const interviewDone = (root) => projectDocStates(root).every((d) => d.state === 'ready')
 const INTERVIEW_HEADING = 'Document interview'
 
-// 프로젝트 문서 여섯 개의 절 단위 보장. 파일이 이미 있어도(대개 사용자가 직접 쓴 README.md)
+// 프로젝트 문서 아홉 개의 절 단위 보장. 파일이 이미 있어도(대개 사용자가 직접 쓴 README.md)
 // 템플릿에 있는데 파일에 없는 절만 뒤에 덧붙인다. 판정은 제목이다 — 영문·한글 템플릿 제목과
 // 흔한 동의어(PROJECT_DOC_ALIASES)가 있으면 이미 있는 것으로 보고, 단계가 달라도 같은 절이다.
 // 인터뷰 가이드는 채울 자리표시자(<TBD: …>)가 파일에 있을 때만 덧붙인다 — 빠진 절이 하나도 없어

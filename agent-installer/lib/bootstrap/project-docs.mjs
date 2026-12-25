@@ -1,4 +1,4 @@
-// 부트스트랩이 만드는 프로젝트 문서 여섯 개(README·intent·spec·architecture·plan·review)의
+// 부트스트랩이 만드는 프로젝트 문서 아홉 개(README·intent·product·spec·design·architecture·security·plan·review)의
 // 언어별 템플릿. AGENTS.md는 templates.mjs에 있고 이 문서들을 안내하는 절을 담는다. 모든 문서는 `Status: draft` 줄과 끝의 인터뷰 가이드를 갖는다 —
 // 에이전트가 초안인 문서를 만나면 사용자를 인터뷰해 채우도록 AGENTS.md가 안내한다.
 //
@@ -37,8 +37,11 @@ const EN = {
 ## Documentation
 
 - [Intent](docs/intent.md) — why this exists, who it is for, what success means
+- [Product principles](docs/product.md) — how product choices are made
 - [Specification](docs/spec.md) — what it must do
+- [Design principles](docs/design.md) — how it looks and behaves
 - [Architecture](docs/architecture.md) — how it is built
+- [Security principles](docs/security.md) — what must stay protected, and how
 - [Plan](docs/plan.md) — what is being done, in what order
 - [Review](docs/review.md) — how changes are checked
 - [AGENTS.md](AGENTS.md) — instructions for coding agents
@@ -306,6 +309,7 @@ How changes are checked before they are called done. Reviewers, human or agent, 
 ## Checklist
 
 - [ ] Matches docs/spec.md and docs/intent.md, or the documents were updated in the same change
+- [ ] Follows docs/product.md, docs/design.md, and docs/security.md where the change touches them
 - [ ] Tests cover the changed behavior and pass; the exact command and result are reported
 - [ ] Nothing outside the request changed; no speculative abstractions
 - [ ] No credentials, tokens, or personal data committed
@@ -343,6 +347,155 @@ Ask one question at a time, offer a recommended answer, and write only what the 
 4. Who approves, and what blocks a merge?
 5. Which project-specific checks belong on the checklist?
 `,
+
+  product: `# Product principles
+
+> Status: draft — fill this in through an interview (see the Interview guide at the end).
+
+How product choices are made here, so nobody has to guess. docs/intent.md says why the project exists;
+this file says how to choose between options. Read docs/intent.md first.
+
+## Core experience
+
+<TBD: the one thing that must always feel right, and for whom>
+
+## Principles
+
+| Principle | In practice | What it rules out |
+|---|---|---|
+| <TBD: e.g. "works without setup"> | <TBD> | <TBD> |
+
+## What gets in
+
+<TBD: how to decide whether a feature, option, or setting is added, and who decides>
+
+## Language and tone
+
+<TBD: words the product uses and avoids, and how it speaks to users>
+
+## Examples
+
+- Good: <TBD: a past choice that fits the principles, and why>
+- Bad: <TBD: a choice that would break them, and why>
+
+## Interview guide
+
+Delete this section when every \`<TBD: …>\` is resolved, and set the Status to \`ready\`.
+Ask one question at a time, offer a recommended answer, and write only what the user confirmed.
+Write principles that settle a real choice; drop any that nobody would disagree with.
+
+1. If only one thing about the product could feel great, what is it?
+2. Which choices keep coming up, and how do you want them settled every time?
+3. When someone asks for a new feature or option, what makes you say no?
+4. Which words should users see, and which should they never see?
+5. Which past decision shows the principles well, and which one do you regret?
+`,
+
+  design: `# Design principles
+
+> Status: draft — fill this in through an interview (see the Interview guide at the end).
+
+How the product looks and behaves for the person using it, so new screens match the existing ones.
+Command-line output and error messages count too. If the project has no user-facing surface, say so here,
+delete the other sections, and set the Status to \`ready\`.
+
+## Principles
+
+| Principle | In practice | What it rules out |
+|---|---|---|
+| <TBD: e.g. "one primary action per screen"> | <TBD> | <TBD> |
+
+## Visual system
+
+<TBD: colors, type, spacing, and icons — or a link to the file that defines them, such as a DESIGN.md>
+
+## Components and patterns
+
+<TBD: which components to reuse, where they live, and when a new one is allowed>
+
+## States and feedback
+
+<TBD: how loading, empty, error, disabled, and success states look and read>
+
+## Accessibility
+
+<TBD: contrast, keyboard use, screen readers, motion, text size — the level to meet>
+
+## Avoid
+
+- <TBD: looks or patterns that do not belong here>
+
+## Interview guide
+
+Delete this section when every \`<TBD: …>\` is resolved, and set the Status to \`ready\`.
+Ask one question at a time, offer a recommended answer, and write only what the user confirmed.
+If screens already exist, look at them first and ask the user to confirm the patterns you found.
+
+1. What do users see or touch: web, app, command line, or nothing?
+2. Which existing screen or product looks right to you, and what makes it right?
+3. Where are colors, type, and components defined? Link to them instead of copying values.
+4. What should users see while waiting, when there is nothing yet, and when something fails?
+5. Which accessibility level must be met?
+6. What should never appear in this product?
+`,
+
+  security: `# Security principles
+
+> Status: draft — fill this in through an interview (see the Interview guide at the end).
+
+What must stay protected and the rules every change follows. This file is committed: never write secrets
+or the details of an unfixed vulnerability here.
+
+## What we protect
+
+| Asset | Where it lives | Harm if exposed or changed |
+|---|---|---|
+| <TBD: e.g. user accounts> | <TBD> | <TBD> |
+
+## Trust boundaries
+
+<TBD: where untrusted input enters (requests, files, webhooks, model output) and where it is validated>
+
+## Principles
+
+| Principle | In practice | What it rules out |
+|---|---|---|
+| <TBD: e.g. "deny by default"> | <TBD> | <TBD> |
+
+## Authentication and permissions
+
+<TBD: who can do what, and where that is enforced>
+
+## Secrets and personal data
+
+<TBD: where secrets are kept, what personal data is stored, for how long, and what must never be logged>
+
+## Dependencies
+
+<TBD: how a new package or service is vetted, and how updates are handled>
+
+## Changes that need human approval
+
+- <TBD: changes an agent must not make alone, e.g. permission rules, encryption, public endpoints>
+
+## Reporting a vulnerability
+
+<TBD: the private contact, or a link to the existing SECURITY.md>
+
+## Interview guide
+
+Delete this section when every \`<TBD: …>\` is resolved, and set the Status to \`ready\`.
+Ask one question at a time, offer a recommended answer, and write only what the user confirmed.
+If the code already exists, read it first. Report a weakness you find to the user, not in this file.
+
+1. What would hurt most if it leaked, changed, or disappeared?
+2. Where does input from outside come in, and which of it is untrusted?
+3. Who can do what, and where is that checked?
+4. Where are secrets kept, and what personal data is stored?
+5. How are new dependencies approved and updated?
+6. Which changes must a person approve?
+7. How should someone report a vulnerability privately?
+`,
 }
 
 const KO = {
@@ -375,8 +528,11 @@ const KO = {
 ## 문서
 
 - [의도](docs/intent.md) — 왜 존재하는지, 누구를 위한 것인지, 성공이 무엇인지
+- [제품 원칙](docs/product.md) — 제품에 관한 선택을 어떻게 하는지
 - [명세](docs/spec.md) — 무엇을 해야 하는지
+- [디자인 원칙](docs/design.md) — 어떻게 보이고 움직이는지
 - [아키텍처](docs/architecture.md) — 어떻게 만들어졌는지
+- [보안 원칙](docs/security.md) — 무엇을 어떻게 지키는지
 - [계획](docs/plan.md) — 무엇을 어떤 순서로 하는지
 - [리뷰](docs/review.md) — 변경을 어떻게 검증하는지
 - [AGENTS.md](AGENTS.md) — 코딩 에이전트용 지침
@@ -644,6 +800,7 @@ flowchart LR
 ## 체크리스트
 
 - [ ] docs/spec.md·docs/intent.md와 맞거나, 같은 변경에서 문서를 갱신했다
+- [ ] 변경이 닿는 범위에서 docs/product.md·docs/design.md·docs/security.md를 따랐다
 - [ ] 바뀐 동작을 테스트가 덮고 통과한다. 실행한 명령과 결과를 보고했다
 - [ ] 요청 밖의 것을 바꾸지 않았다. 추측성 추상화가 없다
 - [ ] 자격 증명·토큰·개인정보를 커밋하지 않았다
@@ -681,24 +838,176 @@ flowchart LR
 4. 누가 승인하고, 무엇이 병합을 막나요?
 5. 체크리스트에 넣을 프로젝트 고유 확인 항목은 무엇인가요?
 `,
+
+  product: `# 제품 원칙 (Product)
+
+> Status: draft — 인터뷰로 채워 주세요 (끝의 인터뷰 가이드 참고).
+
+짐작하지 않도록, 제품에 관한 선택을 어떻게 하는지 적습니다. docs/intent.md는 왜 존재하는지를,
+이 문서는 여러 안 가운데 어떻게 고르는지를 말합니다. 먼저 docs/intent.md를 읽으세요.
+
+## 핵심 경험
+
+<TBD: 언제나 제대로여야 하는 한 가지와, 그것이 누구를 위한 것인지>
+
+## 원칙
+
+| 원칙 | 실제로는 | 하지 않게 되는 것 |
+|---|---|---|
+| <TBD: 예: "설정 없이 바로 된다"> | <TBD> | <TBD> |
+
+## 무엇을 넣는가
+
+<TBD: 기능·옵션·설정을 추가할지 정하는 기준과 정하는 사람>
+
+## 말과 어조
+
+<TBD: 제품이 쓰는 말과 피하는 말, 사용자에게 말하는 방식>
+
+## 예시
+
+- 좋은 예: <TBD: 원칙에 맞았던 선택과 이유>
+- 나쁜 예: <TBD: 원칙을 깨는 선택과 이유>
+
+## 인터뷰 가이드
+
+모든 \`<TBD: …>\`를 채우면 이 절을 지우고 Status를 \`ready\`로 바꾸세요.
+질문은 한 번에 하나씩 하고, 추천 답을 함께 제시하고, 사용자가 확인한 내용만 적습니다.
+실제 선택을 가르는 원칙만 적고, 아무도 반대하지 않을 말은 뺍니다.
+
+1. 제품에서 단 한 가지만 훌륭할 수 있다면 무엇인가요?
+2. 자꾸 되풀이되는 선택은 무엇이고, 매번 어떻게 정해지면 좋겠나요?
+3. 새 기능이나 옵션 요청을 받았을 때 거절하는 기준은 무엇인가요?
+4. 사용자에게 보여야 하는 말과 절대 보이면 안 되는 말은 무엇인가요?
+5. 원칙을 잘 보여 주는 지난 결정과 후회하는 결정은 무엇인가요?
+`,
+
+  design: `# 디자인 원칙 (Design)
+
+> Status: draft — 인터뷰로 채워 주세요 (끝의 인터뷰 가이드 참고).
+
+새 화면이 기존 화면과 어울리도록, 제품이 사용자에게 어떻게 보이고 움직이는지 적습니다.
+명령줄 출력과 오류 메시지도 포함합니다. 사용자에게 보이는 것이 없는 프로젝트라면 여기에 그렇게 적고,
+나머지 절을 지운 뒤 Status를 \`ready\`로 바꾸세요.
+
+## 원칙
+
+| 원칙 | 실제로는 | 하지 않게 되는 것 |
+|---|---|---|
+| <TBD: 예: "화면마다 주요 동작은 하나"> | <TBD> | <TBD> |
+
+## 시각 체계
+
+<TBD: 색, 글자, 간격, 아이콘 — 또는 그것을 정의한 파일(예: DESIGN.md) 링크>
+
+## 컴포넌트와 패턴
+
+<TBD: 다시 쓸 컴포넌트와 그 위치, 새로 만들어도 되는 경우>
+
+## 상태와 피드백
+
+<TBD: 로딩·빈 화면·오류·비활성·성공 상태의 모습과 문구>
+
+## 접근성
+
+<TBD: 대비, 키보드 사용, 화면 낭독기, 움직임, 글자 크기 — 지켜야 할 수준>
+
+## 피할 것
+
+- <TBD: 이 제품에 어울리지 않는 모습이나 패턴>
+
+## 인터뷰 가이드
+
+모든 \`<TBD: …>\`를 채우면 이 절을 지우고 Status를 \`ready\`로 바꾸세요.
+질문은 한 번에 하나씩 하고, 추천 답을 함께 제시하고, 사용자가 확인한 내용만 적습니다.
+화면이 이미 있으면 먼저 살펴보고, 찾은 패턴을 사용자에게 확인받으세요.
+
+1. 사용자가 보거나 만지는 것은 무엇인가요? 웹, 앱, 명령줄, 아니면 없나요?
+2. 기존 화면이나 다른 제품 중 제대로 되었다고 느끼는 것은 무엇이고, 어떤 점 때문인가요?
+3. 색·글자·컴포넌트는 어디에 정의되어 있나요? 값을 옮겨 적지 말고 링크합니다.
+4. 기다리는 동안, 아직 아무것도 없을 때, 실패했을 때 사용자는 무엇을 봐야 하나요?
+5. 어떤 접근성 수준을 지켜야 하나요?
+6. 이 제품에 절대 나오면 안 되는 것은 무엇인가요?
+`,
+
+  security: `# 보안 원칙 (Security)
+
+> Status: draft — 인터뷰로 채워 주세요 (끝의 인터뷰 가이드 참고).
+
+무엇을 지켜야 하고 모든 변경이 어떤 규칙을 따르는지 적습니다. 이 파일은 커밋됩니다: 비밀 값이나
+아직 고치지 않은 취약점의 자세한 내용을 적지 마세요.
+
+## 지켜야 할 것
+
+| 대상 | 있는 곳 | 새거나 바뀌면 생기는 피해 |
+|---|---|---|
+| <TBD: 예: 사용자 계정> | <TBD> | <TBD> |
+
+## 신뢰 경계
+
+<TBD: 믿을 수 없는 입력(요청, 파일, 웹훅, 모델 출력)이 들어오는 곳과 검증하는 곳>
+
+## 원칙
+
+| 원칙 | 실제로는 | 하지 않게 되는 것 |
+|---|---|---|
+| <TBD: 예: "기본은 거부"> | <TBD> | <TBD> |
+
+## 인증과 권한
+
+<TBD: 누가 무엇을 할 수 있고, 어디에서 그것을 강제하는가>
+
+## 비밀 값과 개인정보
+
+<TBD: 비밀 값을 두는 곳, 저장하는 개인정보와 보관 기간, 절대 로그에 남기면 안 되는 것>
+
+## 의존성
+
+<TBD: 새 패키지나 서비스를 검토하는 방법과 업데이트를 다루는 방법>
+
+## 사람의 승인이 필요한 변경
+
+- <TBD: 에이전트가 혼자 바꾸면 안 되는 것. 예: 권한 규칙, 암호화, 공개 엔드포인트>
+
+## 취약점 신고
+
+<TBD: 비공개 연락처, 또는 이미 있는 SECURITY.md 링크>
+
+## 인터뷰 가이드
+
+모든 \`<TBD: …>\`를 채우면 이 절을 지우고 Status를 \`ready\`로 바꾸세요.
+질문은 한 번에 하나씩 하고, 추천 답을 함께 제시하고, 사용자가 확인한 내용만 적습니다.
+코드가 이미 있으면 먼저 읽으세요. 찾은 약점은 이 파일이 아니라 사용자에게 알립니다.
+
+1. 새거나 바뀌거나 사라지면 가장 큰 피해가 나는 것은 무엇인가요?
+2. 외부 입력은 어디로 들어오고, 그중 믿을 수 없는 것은 무엇인가요?
+3. 누가 무엇을 할 수 있고, 어디에서 확인하나요?
+4. 비밀 값은 어디에 두고, 어떤 개인정보를 저장하나요?
+5. 새 의존성은 어떻게 승인하고 업데이트하나요?
+6. 어떤 변경에 사람의 승인이 필요한가요?
+7. 취약점은 어떻게 비공개로 신고하나요?
+`,
 }
 
 // 새 파일의 경로. 루트에는 README.md만 두고 나머지는 docs/ 아래에 둔다.
 export const PROJECT_DOC_PATHS = {
   readme: 'README.md',
   intent: 'docs/intent.md',
+  product: 'docs/product.md',
   spec: 'docs/spec.md',
+  design: 'docs/design.md',
   architecture: 'docs/architecture.md',
+  security: 'docs/security.md',
   plan: 'docs/plan.md',
   review: 'docs/review.md',
 }
 
 export const PROJECT_DOCS = { en: EN, ko: KO }
 
-// 생성 순서: 의도 → 명세 → 아키텍처 → 계획 → 리뷰 → README. 채우는 순서와 같다.
+// 생성 순서: 의도 → 제품 → 명세 → 디자인 → 아키텍처 → 보안 → 계획 → 리뷰 → README. 채우는 순서와 같다.
 export function projectDocFiles(locale) {
   const docs = PROJECT_DOCS[locale] ?? EN
-  return ['intent', 'spec', 'architecture', 'plan', 'review', 'readme'].map((key) => ({
+  return ['intent', 'product', 'spec', 'design', 'architecture', 'security', 'plan', 'review', 'readme'].map((key) => ({
     path: PROJECT_DOC_PATHS[key], template: docs[key],
   }))
 }

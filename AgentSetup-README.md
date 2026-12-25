@@ -42,16 +42,19 @@ repository/
 │  └─ config.toml
 ├─ docs/
 │  ├─ intent.md        # why, who for, what success means
+│  ├─ product.md       # product principles: how choices are made
 │  ├─ spec.md          # what it must do, with acceptance criteria
+│  ├─ design.md        # design principles: how it looks and behaves
 │  ├─ architecture.md  # how it is built, and the decisions
+│  ├─ security.md      # security principles: what to protect, and how
 │  ├─ plan.md          # milestones and tasks
 │  └─ review.md        # how changes are checked
 └─ .agent-kit/
    └─ README.md
 ```
 
-The six project documents (`README.md`, `docs/intent.md`, `spec.md`, `architecture.md`,
-`plan.md`, `review.md`) are layout-only drafts written in the installer's language
+The nine project documents (`README.md`, `docs/intent.md`, `product.md`, `spec.md`, `design.md`,
+`architecture.md`, `security.md`, `plan.md`, `review.md`) are layout-only drafts written in the installer's language
 (English or Korean). Each starts with `Status: draft`, `<TBD: …>` placeholders, and an
 **Interview guide** at the end. `AGENTS.md` carries a "Project documents" section that
 tells agents to interview you to fill a draft when the task depends on it, one question
@@ -59,6 +62,13 @@ at a time, writing only what you confirmed. The language is chosen on the first 
 (the screen language) and stored as `lang` in `.agent-kit/agent-setup.json`; later runs
 and teammates on other OS languages keep it, so untouched documents are never translated
 by `update`. A record without `lang` (older repositories) means English.
+
+`product.md`, `design.md`, and `security.md` keep the product, design, and security principles next
+to the code, so agents follow the team's way instead of guessing. The "Product, design, and security
+principles" section of `AGENTS.md` says which one to read before which kind of change.
+`docs/design.md` holds principles; the files the installer's DESIGN.MD tab puts under `design-md/`
+hold values such as colors and type, and neither overwrites the other. If you already have a
+`SECURITY.md` at the root or in `.github/`, link to it from `docs/security.md` instead of copying it.
 
 ## How each tool is wired
 
@@ -200,7 +210,7 @@ on Windows is not misjudged as drift.
 than 90 days ago as `stale check` — a reason is a fact from the day upstream was
 measured, and a stale one lingers on screen otherwise.
 
-`status` also reports how many of the six project documents are still drafts (missing, or
+`status` also reports how many of the nine project documents are still drafts (missing, or
 carrying `Status: draft` or `<TBD: …>`) and which. It only reports; it touches neither CI
 nor any other file.
 
@@ -384,14 +394,17 @@ CLAUDE.md
 opencode.jsonc
 ```
 
-The six project documents are kept too — never overwritten — but they get the content check
+The nine project documents are kept too — never overwritten — but they get the content check
 below instead of being skipped whole.
 
 ```text
 README.md
 docs/intent.md
+docs/product.md
 docs/spec.md
+docs/design.md
 docs/architecture.md
+docs/security.md
 docs/plan.md
 docs/review.md
 ```
@@ -404,7 +417,7 @@ nothing and anything you wrote yourself counts):
   language, so an English file is not given the same section again in Korean); and,
   when `.gitmessage.txt` exists, a rule telling agents to follow it (skipped if
   the file already mentions `.gitmessage.txt`).
-- The six project documents (`README.md`, `docs/*.md`) — each `##` section of the template
+- The nine project documents (`README.md`, `docs/*.md`) — each `##` section of the template
   that the file lacks, appended at the end in the installer's language. A section counts as
   present when a heading of the same name exists in either language, at any heading level
   (`#`–`######`), or under a common synonym (for `README.md`: Installation, Getting started,
@@ -416,7 +429,7 @@ nothing and anything you wrote yourself counts):
   the bootstrap stops appending to it. A line such as `Status: stable` does not count.
 - The "Document interview" section of `AGENTS.md` — interview rules are needed only while a
   document is a draft. When no draft is left the agent deletes the section (the section says
-  so), and in a repository where all six documents exist and none is a draft, the bootstrap
+  so), and in a repository where all nine documents exist and none is a draft, the bootstrap
   and `update` do not put the deleted section back. No separate skill is created.
 - `docs/plan.md` asks about an issue tracker. With a tracker, the tracker is the source of
   truth for tasks and the plan keeps only the goal, milestones (issue links), and risks.
