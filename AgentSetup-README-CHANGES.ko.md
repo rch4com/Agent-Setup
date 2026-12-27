@@ -5,6 +5,18 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## teardown 스킬 (2026-12-27, 3.2.0)
+
+- **`skill.elvarofficial-teardown`.** `elvarofficial/teardown`(MIT). 엔진·랜딩 기어·보행 링크 같은 실제 기계를
+  분해해 볼 수 있는 대화형 3D 시뮬레이터(오프라인 HTML 한 장)로 만들고, 60fps 영상으로 녹화할 수도 있는 스킬.
+  예제 기계 3종을 포함해 약 16MB를 복사합니다(훅·API 키 없음). 저장소·전역 범위를 지원합니다.
+- **설치하지 않는 것.** Node 20+, ffmpeg(영상), Python 3(소리). 첫 사용 전에 복사된 스킬 폴더에서
+  `npm install && npx playwright install chromium`을 실행하세요. 스킬을 다시 설치하거나 갱신하면 `node_modules`가
+  지워져 `npm install`을 다시 해야 합니다.
+- **검증.** `npm test` 777 통과, 두 런처 dry-run과 두 번 실행 멱등, 저장소 범위 설치·재실행·제거, 상류 예제
+  `v8-live` 빌드.
+- **미검증.** 전역 실설치, 영상·소리 렌더링, 만든 페이지의 브라우저 표시.
+
 ## 제품·디자인·보안 원칙 문서 (2026-12-26, 3.1.0)
 
 - **프로젝트 문서가 아홉 개로.** 부트스트랩이 `docs/product.md`·`docs/design.md`·`docs/security.md`를 더

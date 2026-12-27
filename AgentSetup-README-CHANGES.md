@@ -5,6 +5,19 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## teardown skill (2026-12-27, 3.2.0)
+
+- **`skill.elvarofficial-teardown`.** `elvarofficial/teardown` (MIT). A skill that turns a real machine (an engine, a
+  landing gear, a walking linkage) into an interactive 3D simulator you can take apart, as one offline HTML page, and
+  can record it to a 60 fps video. Copies about 16MB, 3 example machines included (no hooks, no API key). Supports
+  repo and global scope.
+- **Not installed.** Node 20+, ffmpeg (video) and Python 3 (sound). Before first use, run
+  `npm install && npx playwright install chromium` in the copied skill folder. Reinstalling or updating the skill
+  deletes `node_modules`, so run `npm install` again afterwards.
+- **Verified.** `npm test` 777 passing, both launcher dry-runs and an idempotent second run, repo-scope install,
+  re-run and removal, and a build of the upstream `v8-live` example.
+- **Not verified.** A real global install, video and sound rendering, and the built page in a browser.
+
 ## Product, design and security principles (2026-12-26, 3.1.0)
 
 - **Nine project documents.** The bootstrap also creates `docs/product.md`, `docs/design.md` and
