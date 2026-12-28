@@ -72,6 +72,7 @@ export default {
   'item.skill.panniantong-agent-reach.usage': ['X·Reddit·YouTube·Bilibili·小红书 등을 읽기 전용으로 검색·열람', '› agent-reach로 이 YouTube 영상 자막 가져와서 요약해줘', '› agent-reach로 Reddit에서 이 라이브러리 평판 찾아줘', '› agent-reach로 이 小红书 글이랑 댓글 읽어줘'],
   'item.skill.wheresryan22-anatomy.usage': ['기술 개념을 실제 기계로 바꾼 대화형 아이소메트릭 SVG 그림을 그린다', '› anatomy로 캐시 키가 바뀌지 않으면 작업을 건너뛰는 원리를 그림으로 그려줘', '› anatomy로 블로그 글에 넣을 로드 밸런서 설명 그림을 만들어줘', '› anatomy로 완성한 그림을 A4 포스터 PDF로 뽑아줘'],
   'item.skill.elvarofficial-teardown.usage': ['실제 기계를 분해해 볼 수 있는 3D 시뮬레이터 HTML로 만든다', '› teardown으로 4행정 오토바이 엔진을 분해해 볼 수 있는 시뮬레이터로 만들어줘', '› teardown으로 기계식 시계가 시간을 맞추는 원리를 보여줘', '› teardown으로 굴착기 유압 팔을 분해하고 20초 영상으로 녹화해줘'],
+  'item.skill.andrewtdiz-anime-pilot.usage': ['참고 그림을 재서 애니풍 3D 캐릭터를 코드로 만든다', '› anime-character-in-code로 이 설정화를 three.js 캐릭터로 만들어줘', '› anime-character-in-code로 이 모델에 셀 셰이딩과 외곽선을 넣어줘', '› anime-character-in-code로 옆얼굴이 어색한 부분을 고쳐줘'],
   'item.skill.alisa0808-vox-director.usage': ['주제 한 줄을 Vox식 종이 콜라주 해설·광고 영상으로 만든다', '› vox-director로 실리콘밸리의 역사를 60초 콜라주 영상으로 만들어줘', '› vox-director로 이 제품 사진을 넣은 15초 세로 광고를 만들어줘', '› vox-director로 이 토킹헤드 영상에 콜라주 B-roll을 입혀줘'],
   'item.skill.pkid9212-pixelbanana.usage': ['Gemini로 정확한 크기의 픽셀 아트와 스프라이트 시트를 만든다', '› /pixelbanana 64 떠돌이 상인', '› pixelbanana로 128px 보물 상자 픽셀 아트 만들어줘', '› pixelbanana-anim으로 hero.png의 걷기 스프라이트 시트 만들어줘'],
   'item.skill.asleworks-innerview.usage': ['작업 전에 목적·전제·취향을 인터뷰로 꺼낸다', '› innerview로 인터뷰하고 랜딩 페이지 만들어줘', '› 노션 같은 메모 앱 만들어 줘, 물어보고 시작해', '› innerview 가볍게, 이 스크립트 정리해줘'],
