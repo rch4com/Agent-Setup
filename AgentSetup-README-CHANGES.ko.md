@@ -5,6 +5,20 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## anime-pilot 스킬, ARTEX·Stop-Artex-Against 안내 (2026-12-28, 3.3.0)
+
+- **`skill.andrewtdiz-anime-pilot`.** `andrewtdiz/anime-pilot`(MIT)의 스킬 `anime-character-in-code`. 참고 그림을
+  재서 애니풍 3D 캐릭터를 코드로 만드는 방법으로 three.js·Unity·Godot·Unreal·Blender·Clay를 다룹니다. 약 43KB만
+  복사합니다(훅·API 키 없음). 저장소·전역 범위를 지원합니다.
+- **설치하지 않는 것.** 비교 스크립트용 Python·Pillow, 렌더링 엔진, 상류의 Clay Engine 데모와 캐릭터 코드, MIT 대상이
+  아닌 `prompt/`의 참고 그림.
+- **따로 설치하는 앱 안내.** README 표에 자율 침투 테스트 플랫폼 `BaaRai/ARTEX`(AGPL-3.0)와 이를 막는 방어 자료 모음
+  `JoasASantos/Stop-Artex-Against`(MIT)를 더했습니다. 둘 다 clone해서 쓰는 저장소라 설치기 항목이 아닙니다. 소유했거나
+  허가받은 대상에만 쓰세요.
+- **검증.** `npm test` 777 통과, 두 런처 dry-run. `anime-pilot`은 두 런처 두 번 실행 멱등, 저장소 범위
+  설치·재실행·제거, 설치된 `compare.py` 실행.
+- **미검증.** `anime-pilot` 전역 실설치와 캐릭터 제작, ARTEX 설치·실행, Stop-Artex-Against의 탐지 성능과 규칙.
+
 ## teardown 스킬 (2026-12-27, 3.2.0)
 
 - **`skill.elvarofficial-teardown`.** `elvarofficial/teardown`(MIT). 엔진·랜딩 기어·보행 링크 같은 실제 기계를

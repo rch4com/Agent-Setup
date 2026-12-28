@@ -5,6 +5,21 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## anime-pilot skill, ARTEX and Stop-Artex-Against guidance (2026-12-28, 3.3.0)
+
+- **`skill.andrewtdiz-anime-pilot`.** The `anime-character-in-code` skill from `andrewtdiz/anime-pilot` (MIT). A method
+  for building an anime-style 3D character in code by measuring reference pictures, covering three.js, Unity, Godot,
+  Unreal, Blender and Clay. Copies only about 43KB (no hooks, no API key). Supports repo and global scope.
+- **Not installed.** Python and Pillow for the comparison script, the rendering engines, the upstream Clay Engine demo
+  and character code, and the reference pictures in `prompt/`, which the MIT license does not cover.
+- **Apps installed separately.** The README table now covers `BaaRai/ARTEX` (AGPL-3.0), an autonomous penetration
+  testing platform, and `JoasASantos/Stop-Artex-Against` (MIT), a defensive kit against it. Both are used from a clone,
+  so they are not installer items. Use them only on targets you own or are authorized to test.
+- **Verified.** `npm test` 777 passing and both launcher dry-runs. For `anime-pilot`, an idempotent second run of both
+  launchers, repo-scope install, re-run and removal, and a run of the installed `compare.py`.
+- **Not verified.** A real global install of `anime-pilot` and building a character with it, installing or running
+  ARTEX, and the detection quality and rules of Stop-Artex-Against.
+
 ## teardown skill (2026-12-27, 3.2.0)
 
 - **`skill.elvarofficial-teardown`.** `elvarofficial/teardown` (MIT). A skill that turns a real machine (an engine, a
