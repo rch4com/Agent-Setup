@@ -5,6 +5,21 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## claymation skill (2026-12-29, 3.4.0)
+
+- **`skill.fournarin-claymation`.** `fournarin/claymation` (MIT). A skill that makes stop-motion clay scenes, loops,
+  web pages and small games in three.js code, with finger marks in the clay. Uses no downloaded 3D models and no video
+  AI. Copies only about 765KB (no hooks, no API key). Supports repo and global scope.
+- **Not installed.** The `npm install` to run in the skill folder before rendering (about 40MB), Node 22+, ffmpeg for
+  MP4, WebP and GIF, and the upstream browser drawing page and gallery.
+- **Watch out.** Reinstalling or updating the skill deletes `node_modules`, so run `npm install` again. If the
+  repository `.gitignore` does not cover `node_modules/`, those 40MB become committable; the installer does not add
+  that line.
+- **Verified.** `npm test` 777 passing, both launcher dry-runs and an idempotent second run of both launchers,
+  repo-scope install, re-run, update and removal, and a PNG render of an upstream example scene on Windows with Node 22.
+- **Not verified.** A real global install, video output, approving the `gl` install script on npm 12, and making a new
+  scene with an agent.
+
 ## anime-pilot skill, ARTEX and Stop-Artex-Against guidance (2026-12-28, 3.3.0)
 
 - **`skill.andrewtdiz-anime-pilot`.** The `anime-character-in-code` skill from `andrewtdiz/anime-pilot` (MIT). A method

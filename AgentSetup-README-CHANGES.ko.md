@@ -5,6 +5,19 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## claymation 스킬 (2026-12-29, 3.4.0)
+
+- **`skill.fournarin-claymation`.** `fournarin/claymation`(MIT). 손자국이 남은 점토를 한 컷씩 찍은 듯한 클레이
+  스톱모션 장면·루프·웹 페이지·작은 게임을 three.js 코드로 만드는 스킬. 외부 3D 모델이나 영상 생성 AI를 쓰지
+  않습니다. 약 765KB만 복사합니다(훅·API 키 없음). 저장소·전역 범위를 지원합니다.
+- **설치하지 않는 것.** 렌더 전에 스킬 폴더에서 실행할 `npm install`(약 40MB)과 Node 22+, MP4·WebP·GIF용 ffmpeg,
+  상류의 브라우저 그리기 페이지와 갤러리.
+- **주의.** 스킬을 다시 설치하거나 갱신하면 `node_modules`가 지워져 `npm install`을 다시 해야 합니다. 저장소
+  `.gitignore`에 `node_modules/`가 없으면 40MB가 커밋 대상이 됩니다. 설치기는 이 줄을 넣지 않습니다.
+- **검증.** `npm test` 777 통과, 두 런처 dry-run과 두 번 실행 멱등, 저장소 범위 설치·재실행·갱신·제거,
+  Windows·Node 22에서 상류 예제 장면의 PNG 렌더.
+- **미검증.** 전역 실설치, 영상 출력, npm 12의 `gl` 설치 승인, 에이전트로 새 장면 만들기.
+
 ## anime-pilot 스킬, ARTEX·Stop-Artex-Against 안내 (2026-12-28, 3.3.0)
 
 - **`skill.andrewtdiz-anime-pilot`.** `andrewtdiz/anime-pilot`(MIT)의 스킬 `anime-character-in-code`. 참고 그림을
