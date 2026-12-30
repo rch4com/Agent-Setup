@@ -5,6 +5,24 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## Marketing Skills plugin (2026-12-30, 3.5.0)
+
+- **`plugin.coreyhaines31-marketingskills`.** `coreyhaines31/marketingskills` (MIT). A plugin with 53 marketing skills
+  for copywriting, CRO, SEO, ads, pricing, email, launches and sales. Installed with the upstream marketplace commands
+  for Claude Code (repo and global) and Codex (global). Run `product-marketing` first: it writes the product
+  description (`.agents/product-marketing.md`) that the other skills read.
+- **Not wired.** OpenCode, Antigravity and Copilot. Upstream points them to `npx skills add`, but 53 skills with common
+  names such as `image`, `video` and `ads` would easily clash in the shared directory. VS Code has no command that
+  installs plugins.
+- **Watch out.** The 53 skill descriptions cost about 5,100 tokens in every session. Some scripts need Node 18+ or
+  Python 3 (not installed) and contact the target site and public records. Some skills mention sponsor tools, marked
+  with ◆.
+- **Verified.** `npm test` 777 passing, both launcher dry-runs and an idempotent second run of both launchers,
+  repo-scope install, re-run and removal for Claude Code, and a Codex install with the upstream commands run directly
+  (53 skills).
+- **Not verified.** A real global Claude Code install, installing and removing the Codex plugin through this installer,
+  using the skills, and real installs on macOS and Linux.
+
 ## claymation skill (2026-12-29, 3.4.0)
 
 - **`skill.fournarin-claymation`.** `fournarin/claymation` (MIT). A skill that makes stop-motion clay scenes, loops,

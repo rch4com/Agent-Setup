@@ -5,6 +5,19 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## Marketing Skills 플러그인 (2026-12-30, 3.5.0)
+
+- **`plugin.coreyhaines31-marketingskills`.** `coreyhaines31/marketingskills`(MIT). 카피·CRO·SEO·광고·가격·이메일·
+  출시·영업 등 마케팅 스킬 53종을 담은 플러그인. 상류 마켓 명령으로 Claude Code(저장소·전역)와 Codex(전역)에
+  설치합니다. 먼저 `product-marketing`으로 제품 설명(`.agents/product-marketing.md`)을 만들면 나머지 스킬이 읽습니다.
+- **배선하지 않는 것.** OpenCode·Antigravity·Copilot. 상류는 `npx skills add`를 안내하지만 `image`·`video`·`ads` 같은
+  흔한 이름 53개가 공유 디렉터리에서 다른 스킬과 부딪히기 쉽습니다. VS Code에는 플러그인 설치 명령이 없습니다.
+- **주의.** 스킬 설명 53개가 세션마다 약 5,100토큰을 씁니다. 일부 스크립트는 Node 18+ 또는 Python 3가 필요하고
+  (설치하지 않음) 대상 사이트와 공개 자료에 접속합니다. 일부 스킬은 후원사 도구를 ◆로 표시해 언급합니다.
+- **검증.** `npm test` 777 통과, 두 런처 dry-run과 두 번 실행 멱등, Claude Code 저장소 범위 설치·재실행·제거,
+  상류 명령을 직접 실행한 Codex 설치(스킬 53개).
+- **미검증.** Claude Code 전역 실설치, 이 설치기를 통한 Codex 설치·제거, 스킬 실제 사용, macOS·Linux 실설치.
+
 ## claymation 스킬 (2026-12-29, 3.4.0)
 
 - **`skill.fournarin-claymation`.** `fournarin/claymation`(MIT). 손자국이 남은 점토를 한 컷씩 찍은 듯한 클레이
