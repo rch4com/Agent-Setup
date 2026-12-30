@@ -15,12 +15,12 @@ const both = async () => [...await loadItems(), ...await loadItems({ scope: 'use
 
 test('loadItems: project 71개, user 55개를 id순으로', async () => {
   const project = await loadItems()
-  assert.equal(project.length, 119)
+  assert.equal(project.length, 120)
   const ids = project.map((i) => i.id)
   assert.deepEqual(ids, [...ids].sort())
   for (const id of [
     'config.gitmessage.en', 'config.gitmessage.ko', 'mcp.nanonets-graft', 'mcp.graphify-labs-graphify', 'mcp.headroomlabs-ai-headroom',
-    'mcp.notion', 'mcp.supabase', 'mcp.vercel', 'plugin.akitaonrails-ai-memory', 'plugin.alexgreensh-anidoodle', 'plugin.hkuds-cli-anything', 'plugin.affaan-m-ecc', 'plugin.heygen-com-hyperframes',
+    'mcp.notion', 'mcp.supabase', 'mcp.vercel', 'plugin.akitaonrails-ai-memory', 'plugin.alexgreensh-anidoodle', 'plugin.coreyhaines31-marketingskills', 'plugin.hkuds-cli-anything', 'plugin.affaan-m-ecc', 'plugin.heygen-com-hyperframes',
     'plugin.pbakaus-impeccable', 'plugin.mattpocock-skills', 'plugin.dietrichgebert-ponytail', 'plugin.obra-superpowers', 'plugin.egonex-ai-understand-anything',
     'skill.vercel-labs-agent-browser', 'skill.vercel-labs-agent-desktop', 'skill.mromidev-animated-shorts', 'skill.iart-ai-iart-motion', 'skill.jakeschincariol-instagram-agent', 'skill.jdhruv14-line-art-animation', 'skill.lottiefiles-motion-design', 'skill.jakeschincariol-youtube-agent', 'skill.rch4com-agent-handoff-manager', 'skill.tt-a1i-archify', 'skill.juliusbrussee-caveman', 'skill.cathrynlavery-diagram-design', 'skill.citrolabs-ego-lite', 'skill.anthropics-eli5', 'skill.vercel-labs-find-skills',
     'skill.graphify-labs-graphify', 'skill.opengsd-gsd', 'skill.garrytan-gstack', 'skill.nutlope-hallmark', 'skill.anthropics-html-plan', 'skill.ayghri-i-have-adhd', 'skill.epoko77-ai-im-not-ai', 'skill.pbakaus-impeccable', 'skill.multica-ai-karpathy',
@@ -32,7 +32,7 @@ test('loadItems: project 71개, user 55개를 id순으로', async () => {
   assert.ok(project.every((i) => i.scope === 'project'))
 
   const user = await loadItems({ scope: 'user' })
-  assert.equal(user.length, 98)
+  assert.equal(user.length, 99)
   const uids = user.map((i) => i.id)
   // 파일을 직접 쓰는 항목·저장소 전용 설치기·전역 제거를 추적 못 하는 스킬 묶음은 전역에 없다.
   for (const id of ['skill.opengsd-gsd', 'skill.garrytan-gstack', 'skill.obra-superpowers', 'skill.backnotprop-pstack', 'skill.google-labs-code-stitch-skills', 'skill.mattpocock-skills', 'skill.usestrix-strix', 'skill.epoko77-ai-im-not-ai', 'skill.leeandev-stop-slop-ko', 'skill.adithya-s-k-manim', 'skill.jakeschincariol-linkedin-agent', 'skill.jmanico-grim-prompter', 'skill.leonxlnx-earshot', 'skill.mromidev-blender-skills', 'skill.pkid9212-pixelbanana', 'config.gitmessage.ko', 'config.gitmessage.en']) {

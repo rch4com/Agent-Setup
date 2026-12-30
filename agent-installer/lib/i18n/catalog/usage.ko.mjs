@@ -14,6 +14,7 @@ export default {
   'item.plugin.google-gemini-demolab.usage': ['Gemini 팀의 심층 조사·웹 디자인·패럴랙스 사이트 스킬', '› deep-research로 국내 전기차 충전 시장을 여러 각도로 조사해 인용 보고서로 정리해줘', '› gemini-frontend-design으로 이 카페의 랜딩 페이지를 만들어줘', '› nano-banana-parallax로 제주 바다 이야기를 스크롤 패럴랙스 사이트로 만들어줘'],
   'item.plugin.microsoft-tokeneconomizer.usage': ['세션마다 배운 사실 주입·안 쓰는 도구 제거·실패 루프 감시로 토큰 비용을 줄인다', '› /tokeneconomizer:status', '› /tokeneconomizer:toolprune', '› /tokeneconomizer:config microskills=on'],
   'item.plugin.phuryn-pm-skills.usage': ['PM 프레임워크·워크플로: 발굴, 전략, PRD, OKR, GTM', '› /discover 원격 팀용 습관 관리 앱', '› /write-prd 오프라인 동기화 기능', '› swot-analysis 스킬로 우리 제품을 상위 경쟁사 셋과 비교해줘'],
+  'item.plugin.coreyhaines31-marketingskills.usage': ['카피·CRO·SEO·광고·가격 등 마케팅 업무별 스킬', '› product-marketing으로 우리 제품·고객·차별점을 정리해줘', '› copywriting 스킬로 이 랜딩 페이지 문구를 다시 써줘', '› marketing-psychology로 가격표에 쓸 심리 원리를 골라줘'],
   'item.plugin.pbakaus-impeccable.usage': ['프런트엔드 UI를 설계·비평·감사·다듬기까지 돕는 디자인 언어 스킬', '› impeccable로 이 설정 화면 critique 해줘', '› impeccable로 이 페이지 접근성·성능 audit 해줘', '› impeccable로 배포 전에 이 대시보드 polish 해줘'],
   'item.plugin.mattpocock-skills.usage': ['Matt Pocock의 엔지니어링 스킬 모음: 질문 공세, 스펙·티켓, TDD, 코드 리뷰 등', '› grill-me로 이 계획 허점 파고들어줘', '› to-spec으로 지금 논의한 내용 스펙 문서로 정리해줘', '› tdd 스킬로 이 기능 테스트부터 같이 짜자'],
   'item.plugin.dietrichgebert-ponytail.usage': ['필요 없는 추상화를 막고 가장 짧게 동작하는 코드를 쓰게 하는 규칙', '› ponytail 모드로 이 기능 최소한으로 구현해줘', '› ponytail-review로 내 마지막 커밋 리뷰해줘', '› ponytail-audit로 이 리포에서 지울 수 있는 것 찾아줘'],
