@@ -5,6 +5,20 @@
 최신 항목이 위에 옵니다. 상세 사용법은
 [AgentSetup-README.ko.md](AgentSetup-README.ko.md)를 참조하세요.
 
+## anime-character-ai-guide 스킬 (2026-12-31, 3.6.0)
+
+- **`skill.toyxyz-anime-character-ai-guide`.** `toyxyz/Anime-Character-AI-Guide`(코드 MIT, 가이드·프리셋·메시
+  CC BY 4.0). 참고 그림에 3D 애니 얼굴·몸을 맞추는 도구 Face Lab과 모델링 가이드. 상류에 `SKILL.md`가 없어 저장소
+  전체(약 270MB)를 `.agents/skills/anime-character-ai-guide`에 clone하고, 상류 `AGENTS.md`를 가리키는 `SKILL.md`를
+  더합니다. 저장소 범위만 지원하고, 폴더를 `.gitignore`에 넣으므로 팀원은 각자 설치합니다.
+- **설치하지 않는 것.** Node.js 20+와 옷·머리·소품을 만들 모델링 프로그램.
+- **작업물 보호.** 상류 지침은 결과물을 clone 폴더 안에 쓰라고 합니다. 설치한 스킬은 폴더 밖에 쓰도록 안내하고,
+  폴더 안에 직접 넣거나 고친 파일이 있으면 제거를 멈춥니다.
+- **주의.** 상류 메시가 든 결과물을 배포하면 출처를 적어야 합니다.
+- **검증.** `npm test` 779 통과, 두 런처 dry-run과 두 번 실행 멱등, 저장소 범위 설치·재실행·갱신·제거와 제거 중단,
+  Windows에서 상류 예제의 얼굴 맞춤과 저폴리 몸 생성.
+- **미검증.** 각 CLI에서 스킬 호출, 캐릭터 전체 제작, macOS·Linux 실설치.
+
 ## Marketing Skills 플러그인 (2026-12-30, 3.5.0)
 
 - **`plugin.coreyhaines31-marketingskills`.** `coreyhaines31/marketingskills`(MIT). 카피·CRO·SEO·광고·가격·이메일·

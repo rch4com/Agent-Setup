@@ -5,6 +5,22 @@
 Newest entries come first. For detailed usage, see
 [AgentSetup-README.md](AgentSetup-README.md).
 
+## anime-character-ai-guide skill (2026-12-31, 3.6.0)
+
+- **`skill.toyxyz-anime-character-ai-guide`.** `toyxyz/Anime-Character-AI-Guide` (code MIT; guides, presets and meshes
+  CC BY 4.0). The Face Lab toolkit for fitting a 3D anime face and body to reference drawings, plus a modelling guide.
+  Upstream has no `SKILL.md`, so this clones the whole repository (about 270MB) into
+  `.agents/skills/anime-character-ai-guide` and adds a `SKILL.md` that points to the upstream `AGENTS.md`. Repo scope
+  only. The folder goes into `.gitignore`, so each teammate installs it.
+- **Not installed.** Node.js 20+ and the modelling application for clothes, hair and accessories.
+- **Your work is protected.** Upstream tells the agent to write results inside the clone. The installed skill tells it
+  to write them outside, and removal stops if the folder holds files you added or changed.
+- **Watch out.** Credit upstream when you share a model that contains its mesh.
+- **Verified.** `npm test` 779 passing, both launcher dry-runs and an idempotent second run of both launchers,
+  repo-scope install, re-run, update, removal and stopped removal, and the face fit and low-poly body from the upstream
+  example on Windows.
+- **Not verified.** Calling the skill from each CLI, building a full character, and real installs on macOS and Linux.
+
 ## Marketing Skills plugin (2026-12-30, 3.5.0)
 
 - **`plugin.coreyhaines31-marketingskills`.** `coreyhaines31/marketingskills` (MIT). A plugin with 53 marketing skills
